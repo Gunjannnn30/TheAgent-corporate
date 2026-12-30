@@ -1,0 +1,96 @@
+import type { BoardIssue } from '../simulation/types';
+
+export function createInitialBoardIssues(now = Date.now()): BoardIssue[] {
+  return [
+    {
+      id: 'iss-101',
+      number: 101,
+      title: 'Implement Zero-Trust WebAuthn & RBAC Session Verifier',
+      description:
+        'Replace legacy opaque session cookies with short-lived Ed25519 JWTs, rotating refresh tokens, and strict Human-in-the-Loop approval before promoting auth policy updates.',
+      status: 'backlog',
+      priority: 'critical',
+      labels: ['security', 'auth', 'hitl'],
+      assigneeId: 'atlas',
+      prNumber: 48,
+      diffStat: { added: 231, removed: 28, files: 4 },
+      ciStatus: 'passing',
+      updatedAt: now - 1000 * 60 * 35,
+    },
+    {
+      id: 'iss-102',
+      number: 102,
+      title: 'Batch Skyline Towers & Acoustic Slats via InstancedMesh',
+      description:
+        'Reduce WebGL draw calls by over 50% by converting repeated skyscraper geometry and walnut acoustic wall slats into single InstancedMesh draw batches.',
+      status: 'in_progress',
+      priority: 'high',
+      labels: ['graphics', 'webgl', 'performance'],
+      assigneeId: 'cipher',
+      prNumber: 51,
+      diffStat: { added: 184, removed: 96, files: 2 },
+      ciStatus: 'passing',
+      updatedAt: now - 1000 * 60 * 18,
+    },
+    {
+      id: 'iss-103',
+      number: 103,
+      title: 'Add MCP Tool-Description Sanitizer & Injection Guardrail',
+      description:
+        'Quarantine external MCP tool metadata containing hidden prompt-injection directives before they reach agent context windows.',
+      status: 'in_review',
+      priority: 'critical',
+      labels: ['security', 'mcp', 'guardrails'],
+      assigneeId: 'sentinel',
+      prNumber: 53,
+      diffStat: { added: 148, removed: 12, files: 3 },
+      ciStatus: 'pending',
+      updatedAt: now - 1000 * 60 * 9,
+    },
+    {
+      id: 'iss-104',
+      number: 104,
+      title: 'Support Client-Side BYOK Gemini API Mission Execution',
+      description:
+        'Allow visitors to supply their own Google Gemini API key directly in browser memory/localStorage to generate real structured multi-agent plans.',
+      status: 'done',
+      priority: 'high',
+      labels: ['ai', 'byok', 'feature'],
+      assigneeId: 'nova',
+      prNumber: 44,
+      diffStat: { added: 215, removed: 4, files: 2 },
+      ciStatus: 'passing',
+      updatedAt: now - 1000 * 60 * 95,
+    },
+    {
+      id: 'iss-105',
+      number: 105,
+      title: 'Author Exhaustive Technical Glossary & Stack Breakdown',
+      description:
+        'Document every graphics term (PBR, IBL, ACES Filmic, GLSL, Bloom) and engineering decision in README with plain-English definitions and FAQs.',
+      status: 'in_progress',
+      priority: 'medium',
+      labels: ['docs', 'dx', 'glossary'],
+      assigneeId: 'muse',
+      prNumber: 55,
+      diffStat: { added: 420, removed: 0, files: 1 },
+      ciStatus: 'passing',
+      updatedAt: now - 1000 * 60 * 12,
+    },
+    {
+      id: 'iss-106',
+      number: 106,
+      title: 'Configure Vercel Edge Chunk Caching & SPA Headers',
+      description:
+        'Isolate Three.js into a dedicated manual Rollup chunk so asset updates invalidate app code without forcing users to re-download the 3D engine.',
+      status: 'done',
+      priority: 'medium',
+      labels: ['devops', 'vercel', 'cdn'],
+      assigneeId: 'relay',
+      prNumber: 42,
+      diffStat: { added: 42, removed: 8, files: 2 },
+      ciStatus: 'passing',
+      updatedAt: now - 1000 * 60 * 140,
+    },
+  ];
+}
