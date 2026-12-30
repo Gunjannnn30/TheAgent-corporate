@@ -318,16 +318,16 @@ export function createProceduralMaterials(): ProceduralMaterialLibrary {
   const charcoalSteel = track(
     new THREE.MeshStandardMaterial({
       color: 0x1d222b,
-      roughness: 0.42,
-      metalness: 0.78,
+      roughness: 0.58,
+      metalness: 0.68,
     })
   );
 
   const brushedAluminum = track(
     new THREE.MeshStandardMaterial({
       color: 0xb9c3cf,
-      roughness: 0.26,
-      metalness: 0.88,
+      roughness: 0.36,
+      metalness: 0.82,
     })
   );
 

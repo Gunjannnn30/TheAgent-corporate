@@ -1,46 +1,71 @@
 import * as THREE from 'three';
 
+export interface PlantsBuild {
+  group: THREE.Group;
+  dispose: () => void;
+}
+
 /**
  * Procedural indoor architectural greenery (sculptural fiddle-leaf figs & planters).
+ * Uses shared geometries and materials with deterministic rotation and explicit disposal.
  */
-export function createIndoorPlants(): THREE.Group {
+export function createIndoorPlants(): PlantsBuild {
   const group = new THREE.Group();
+  const disposables: Array<{ dispose: () => void }> = [];
 
-  const planterMat = new THREE.MeshStandardMaterial({
-    color: 0x20252f,
-    roughness: 0.72,
-    metalness: 0.08,
-  });
-  const rimMat = new THREE.MeshStandardMaterial({
-    color: 0xc8a974,
-    roughness: 0.28,
-    metalness: 0.85,
-  });
-  const soilMat = new THREE.MeshStandardMaterial({
-    color: 0x2b2018,
-    roughness: 0.95,
-  });
-  const stemMat = new THREE.MeshStandardMaterial({
-    color: 0x4b3828,
-    roughness: 0.88,
-  });
-  const leafMatA = new THREE.MeshStandardMaterial({
-    color: 0x2d5e3b,
-    roughness: 0.48,
-    metalness: 0.04,
-    side: THREE.DoubleSide,
-  });
-  const leafMatB = new THREE.MeshStandardMaterial({
-    color: 0x3b784b,
-    roughness: 0.52,
-    metalness: 0.04,
-    side: THREE.DoubleSide,
-  });
+  const track = <T extends { dispose: () => void }>(item: T): T => {
+    disposables.push(item);
+    return item;
+  };
 
-  const potGeo = new THREE.CylinderGeometry(0.42, 0.34, 0.62, 16);
-  const rimGeo = new THREE.TorusGeometry(0.42, 0.02, 8, 24);
-  const soilGeo = new THREE.CircleGeometry(0.39, 16);
-  const leafGeo = new THREE.SphereGeometry(0.22, 8, 6);
+  const planterMat = track(
+    new THREE.MeshStandardMaterial({
+      color: 0x20252f,
+      roughness: 0.72,
+      metalness: 0.08,
+    })
+  );
+  const rimMat = track(
+    new THREE.MeshStandardMaterial({
+      color: 0xc8a974,
+      roughness: 0.28,
+      metalness: 0.85,
+    })
+  );
+  const soilMat = track(
+    new THREE.MeshStandardMaterial({
+      color: 0x2b2018,
+      roughness: 0.95,
+    })
+  );
+  const stemMat = track(
+    new THREE.MeshStandardMaterial({
+      color: 0x4b3828,
+      roughness: 0.88,
+    })
+  );
+  const leafMatA = track(
+    new THREE.MeshStandardMaterial({
+      color: 0x2d5e3b,
+      roughness: 0.48,
+      metalness: 0.04,
+      side: THREE.DoubleSide,
+    })
+  );
+  const leafMatB = track(
+    new THREE.MeshStandardMaterial({
+      color: 0x3b784b,
+      roughness: 0.52,
+      metalness: 0.04,
+      side: THREE.DoubleSide,
+    })
+  );
+
+  const potGeo = track(new THREE.CylinderGeometry(0.42, 0.34, 0.62, 16));
+  const rimGeo = track(new THREE.TorusGeometry(0.42, 0.02, 8, 24));
+  const soilGeo = track(new THREE.CircleGeometry(0.39, 16));
+  const trunkGeo = track(new THREE.CylinderGeometry(0.032, 0.052, 1.45, 7));
+  const leafGeo = track(new THREE.SphereGeometry(0.22, 8, 6));
   leafGeo.scale(0.85, 0.14, 1.35);
 
   const positions: Array<[number, number, number, number]> = [
@@ -53,6 +78,12 @@ export function createIndoorPlants(): THREE.Group {
     [-4.2, 0, 8.2, 1.0],
     [4.2, 0, 8.2, 1.0],
   ];
+
+  // Deterministic pseudo-random tilt helper (reproducible across reloads)
+  const det = (seed: number) => {
+    const x = Math.sin(seed * 12.9898) * 43758.5453;
+    return x - Math.floor(x);
+  };
 
   positions.forEach(([x, y, z, scale], pIdx) => {
     const plant = new THREE.Group();
@@ -75,8 +106,7 @@ export function createIndoorPlants(): THREE.Group {
     soil.position.y = 0.61;
     plant.add(soil);
 
-    // Sculptural branching trunk
-    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.052, 1.45, 7), stemMat);
+    const trunk = new THREE.Mesh(trunkGeo, stemMat);
     trunk.position.y = 1.2;
     trunk.castShadow = true;
     plant.add(trunk);
@@ -93,9 +123,9 @@ export function createIndoorPlants(): THREE.Group {
         Math.sin(ang) * r
       );
       leaf.rotation.set(
-        (Math.random() - 0.5) * 0.55 - 0.25,
+        (det(pIdx * 31 + i) - 0.5) * 0.55 - 0.25,
         ang + Math.PI / 2,
-        (Math.random() - 0.5) * 0.25
+        (det(pIdx * 17 + i * 3) - 0.5) * 0.25
       );
       const ls = 0.72 + Math.sin(tier * Math.PI) * 0.55;
       leaf.scale.setScalar(ls);
@@ -106,5 +136,10 @@ export function createIndoorPlants(): THREE.Group {
     group.add(plant);
   });
 
-  return group;
+  return {
+    group,
+    dispose: () => {
+      disposables.forEach((d) => d.dispose());
+    },
+  };
 }

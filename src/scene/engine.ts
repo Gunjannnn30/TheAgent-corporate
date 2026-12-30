@@ -21,7 +21,7 @@ import { createHoloCore, type HoloCoreSystem } from './holocore';
 import { DynamicScreenManager } from './screens';
 import { buildCorporateFurniture, type FurnitureBuild } from './furniture';
 import { buildAgentWorkstations, type AgentFloorSystem } from './agents';
-import { createIndoorPlants } from './plants';
+import { createIndoorPlants, type PlantsBuild } from './plants';
 import { DataBeamSystem } from './dataBeams';
 
 export interface ProjectedAgentLabel {
@@ -91,6 +91,7 @@ export class CorporateSceneEngine {
   private screens: DynamicScreenManager;
   private furniture: FurnitureBuild;
   private agentFloor: AgentFloorSystem;
+  private plants: PlantsBuild;
   private dataBeams: DataBeamSystem;
 
   private callbacks: SceneEngineCallbacks;
@@ -188,7 +189,7 @@ export class CorporateSceneEngine {
     this.screens = new DynamicScreenManager();
     this.furniture = buildCorporateFurniture(this.materials, this.screens);
     this.agentFloor = buildAgentWorkstations(this.materials, this.screens);
-    const plants = createIndoorPlants();
+    this.plants = createIndoorPlants();
 
     this.dataBeams = new DataBeamSystem((id) =>
       id === 'core' ? this.holoCore.centerWorld : this.agentFloor.rigs[id].beamAnchor
@@ -200,7 +201,7 @@ export class CorporateSceneEngine {
       this.holoCore.group,
       this.furniture.group,
       this.agentFloor.group,
-      plants,
+      this.plants.group,
       this.dataBeams.group
     );
 
@@ -213,9 +214,9 @@ export class CorporateSceneEngine {
     this.composer.addPass(new RenderPass(this.scene, this.camera));
     this.bloomPass = new UnrealBloomPass(
       new THREE.Vector2(width, height),
-      0.28, // strength — crisp, refined corporate glow
-      0.42, // radius
-      0.92  // threshold — prevents white walls from washing out
+      0.24, // strength — crisp, refined corporate glow
+      0.38, // radius
+      1.15  // threshold — strictly HDR emissives only (prevents sunlit monitor glare)
     );
     this.composer.addPass(this.bloomPass);
     this.composer.addPass(new OutputPass());
@@ -281,6 +282,7 @@ export class CorporateSceneEngine {
   }
 
   public setSnapshot(snapshot: SimulationSnapshot): void {
+    if (this.disposed) return;
     this.latestSnapshot = snapshot;
     this.screens.update(snapshot);
   }
@@ -480,6 +482,7 @@ export class CorporateSceneEngine {
     this.screens.dispose();
     this.furniture.dispose();
     this.agentFloor.dispose();
+    this.plants.dispose();
     this.dataBeams.dispose();
     this.materials.dispose();
     this.envRenderTarget.dispose();

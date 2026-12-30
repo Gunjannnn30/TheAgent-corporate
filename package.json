@@ -2,19 +2,30 @@
   "name": "theagent-corporate",
   "version": "1.0.0",
   "description": "An interactive architectural 3D corporate headquarters for real-time multi-agent AI orchestration, live terminals, boardroom debates, Kanban sprint boards, and telemetry.",
-  "main": "index.js",
+  "type": "module",
+  "private": false,
+  "license": "MIT",
+  "keywords": [
+    "threejs",
+    "webgl",
+    "pbr",
+    "multi-agent",
+    "ai-agents",
+    "react",
+    "typescript",
+    "vite",
+    "tailwindcss",
+    "gemini",
+    "visualization",
+    "vercel"
+  ],
   "scripts": {
-    "test": "vitest run",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "module",
-  "private": "false",
   "dependencies": {
     "lucide-react": "^1.97.0",
     "react": "^19.3.1",

@@ -4,17 +4,24 @@
 
 **An architectural 3D corporate headquarters for real-time multi-agent AI orchestration, live session terminals, boardroom debates, Kanban sprint boards, and token-cost telemetry.**
 
-*Zero setup. Zero required API keys. Opens straight into a physically lit glass-and-walnut AI engineering headquarters running in your browser.*
+*Zero install. Zero required API keys. Opens straight into a physically lit glass-and-walnut AI engineering headquarters directly in your browser.*
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://theagent-corporate.vercel.app)
-[![Built with Three.js](https://img.shields.io/badge/Three.js-WebGL%20PBR-049EF4?style=for-the-badge&logo=three.js&logoColor=white)](https://threejs.org/)
-[![React + TypeScript](https://img.shields.io/badge/React%20%2B%20TypeScript-Strict-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Vite](https://img.shields.io/badge/Vite-8%20(Rolldown)-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Tests](https://img.shields.io/badge/Vitest-Passing-6E9F18?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev/)
+[![Three.js](https://img.shields.io/badge/Three.js-0.188.0-049EF4?style=for-the-badge&logo=three.js&logoColor=white)](https://threejs.org/)
+[![React](https://img.shields.io/badge/React-19.3.1-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7.1.2-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-8.4.6-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4.3.5-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Vitest](https://img.shields.io/badge/Vitest-5.1.2-6E9F18?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge)](LICENSE)
 
-[**Live Demo**](https://theagent-corporate.vercel.app) · [**Why I Made This**](#-why-i-made-this-project) · [**Inspiration & Comparison**](#-analysis-of-dgexploresagent-office--how-this-differs) · [**Tech Stack (Deep Dive)**](#-tech-stack--exhaustive-deep-dive) · [**Glossary**](#-complete-glossary-of-technical-terms) · [**FAQ**](#-frequently-asked-questions-faq)
+[**Live Demo**](https://theagent-corporate.vercel.app) · [**Live Screenshots**](#-live-screenshots) · [**Why I Made This**](#-why-i-made-this-project) · [**Tech Stack (Deep Dive)**](#-tech-stack--exhaustive-deep-dive) · [**Under-the-Hood Micro-Explanations**](#-minor-engineering-details--why-they-matter) · [**Glossary**](#-complete-glossary-of-technical-terms) · [**FAQ**](#-frequently-asked-questions-faq)
+
+<br />
+
+<img src="docs/screenshots/01-overview-golden.png" alt="TheAgent Corporate — 3D HQ Overview in Golden Hour Lighting" width="100%" />
+
+*Live production capture from [theagent-corporate.vercel.app](https://theagent-corporate.vercel.app) — Golden Hour preset looking across the central basalt-and-brass Holo-Core, both engineering wings, the glass-walled Executive Boardroom, and the procedural city skyline.*
 
 </div>
 
@@ -22,135 +29,134 @@
 
 ## 📖 Table of Contents
 
-1. [Overview](#-overview)
-2. [Why I Made This Project](#-why-i-made-this-project)
-3. [Analysis of `dgexplores/agent-office` & How This Differs](#-analysis-of-dgexploresagent-office--how-this-differs)
-4. [Features & Interactive Zones](#-features--interactive-zones)
-5. [Architecture & Data Flow Diagrams](#-architecture--data-flow-diagrams)
-6. [Tech Stack — Exhaustive Deep Dive](#-tech-stack--exhaustive-deep-dive)
-7. [3D Graphics & Rendering Pipeline Explained](#-3d-graphics--rendering-pipeline-explained)
-8. [Multi-Agent State Machine & BYOK Gemini Mode](#-multi-agent-state-machine--byok-gemini-mode)
-9. [Complete Glossary of Technical Terms](#-complete-glossary-of-technical-terms)
-10. [Keyboard Shortcuts & Controls](#-keyboard-shortcuts--controls)
-11. [Local Development, Testing & Deployment](#-local-development-testing--deployment)
-12. [Project Structure](#-project-structure)
-13. [Security & Privacy Model](#-security--privacy-model)
-14. [Frequently Asked Questions (FAQ)](#-frequently-asked-questions-faq)
-15. [Roadmap](#-roadmap)
-16. [License](#-license)
+1. [Overview & Agent Roster](#-overview--agent-roster)
+2. [Live Screenshots](#-live-screenshots)
+3. [Why I Made This Project](#-why-i-made-this-project)
+4. [Inspiration & Comparison with `dgexplores/agent-office`](#-inspiration--comparison-with-dgexploresagent-office)
+5. [Features & Interactive Zones](#-features--interactive-zones)
+6. [Architecture & Data Flow Diagrams](#-architecture--data-flow-diagrams)
+7. [Tech Stack — Exhaustive Deep Dive](#-tech-stack--exhaustive-deep-dive)
+8. [3D Graphics & Rendering Pipeline (Step by Step)](#-3d-graphics--rendering-pipeline-step-by-step)
+9. [Minor Engineering Details & Why They Matter](#-minor-engineering-details--why-they-matter)
+10. [Multi-Agent State Machine, Pricing Math & BYOK Gemini Mode](#-multi-agent-state-machine-pricing-math--byok-gemini-mode)
+11. [Complete Glossary of Technical Terms](#-complete-glossary-of-technical-terms)
+12. [Keyboard Shortcuts & Controls](#-keyboard-shortcuts--controls)
+13. [Local Development, Testing & Deployment](#-local-development-testing--deployment)
+14. [Project Structure](#-project-structure)
+15. [Security & Privacy Model](#-security--privacy-model)
+16. [Frequently Asked Questions (FAQ)](#-frequently-asked-questions-faq)
+17. [Roadmap](#-roadmap)
+18. [License](#-license)
 
 ---
 
-## 🌟 Overview
+## 🌟 Overview & Agent Roster
 
-**TheAgent Corporate** transforms abstract multi-agent AI workflows into a **tactile, physically lit 3D corporate headquarters** directly inside your web browser. Instead of staring at disconnected terminal tabs or flat JSON traces, you walk through a modern glass-and-walnut AI engineering floor where six specialized agents collaborate in real time:
+**TheAgent Corporate** turns abstract multi-agent AI orchestration into an **interactive, physically lit 3D corporate headquarters** running smoothly inside any modern browser. Instead of hunting through six terminal tabs or walls of raw JSON logs, you look across a modern glass-and-walnut engineering floor where six specialized AI agents collaborate in real time:
 
-| Agent | Title | Department | Default Model | Specialty Focus |
-| :--- | :--- | :--- | :--- | :--- |
-| **Atlas** | Principal Architect | Systems Architecture | `gemini-2.5-pro` | System design, ADR specs, API contracts, latency budgets |
-| **Cipher** | Staff Engineer | Core Engineering | `claude-sonnet-4` | TypeScript, Three.js, refactoring, automated unit tests |
-| **Sentinel** | Security & QA Auditor | Trust & Verification | `gpt-4.1-mini` | Threat modeling, OWASP audits, Human-in-the-Loop gates |
-| **Nova** | Product Strategist | Product Intelligence | `gemini-2.5-flash` | PRD authoring, RICE prioritization, user synthesis |
-| **Relay** | DevOps & Release Lead | Platform Infrastructure | `claude-haiku-4` | CI/CD pipelines, Vercel edge rollouts, observability |
-| **Muse** | UX & Docs Specialist | Design Systems | `gemini-2.5-flash` | UI finish polish, accessibility, technical documentation |
+| Agent | Title | Department | Default Model | Primary Responsibilities | Branch |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Atlas** | Principal Architect | Systems Architecture | `gemini-2.5-pro` | System design, ADR specs, API contracts, latency budgets | `feat/arch-spec` |
+| **Cipher** | Staff Engineer | Core Engineering | `claude-sonnet-4` | TypeScript, Three.js, refactoring, automated unit tests | `feat/core-runtime` |
+| **Sentinel** | Security & QA Auditor | Trust & Verification | `gpt-4.1-mini` | Threat modeling, OWASP audits, Human-in-the-Loop gates | `sec/policy-audit` |
+| **Nova** | Product Strategist | Product Intelligence | `gemini-2.5-flash` | PRD authoring, RICE prioritization, user synthesis | `plan/q1-roadmap` |
+| **Relay** | DevOps & Release Lead | Platform Infrastructure | `claude-haiku-4` | CI/CD pipelines, Vercel edge rollouts, observability | `ops/edge-deploy` |
+| **Muse** | UX & Docs Specialist | Design Systems | `gemini-2.5-flash` | UI finish polish, accessibility, technical documentation | `docs/architecture-guide` |
 
-Every time a mission runs, agents **light up their overhead status halos**, type at dual-monitor workstations with **live-rendered CanvasTexture terminals**, fire **animated curved Bezier data beams** across the atrium through the central **Holo-Core**, update the **South Wall Kanban & Telemetry Display**, pause at **Human-in-the-Loop (HITL) approval gates** when risk warrants human sign-off, and ship the release.
+During every mission, agents:
+1. Shift overhead **diegetic status halos** between calm standby, sky-blue execution, cyan boardroom collaboration, amber approval-needed, and emerald complete.
+2. Stream live terminal logs simultaneously onto **3D dual-monitor desks** (via `CanvasTexture`) and the sleek **Live Session Terminal** drawer.
+3. Fire **animated curved Quadratic Bezier data beams** across the atrium through the rotating central **Holo-Core**.
+4. Synchronize issue states onto the **South Wall Kanban & Telemetry Command Display**.
+5. Pause execution automatically at **Human-in-the-Loop (HITL) approval gates** until a human operator clicks **Approve & Ship** or **Request Changes**.
+
+---
+
+## 📸 Live Screenshots
+
+Every screenshot below was captured directly from the live production deployment at [`https://theagent-corporate.vercel.app`](https://theagent-corporate.vercel.app) at `1440×900`.
+
+### Golden Hour HQ Overview vs. Night Mode
+| Golden Hour (Default) | Night Mode (Warm Interior + Skyline Glow) |
+| :---: | :---: |
+| <img src="docs/screenshots/01-overview-golden.png" alt="HQ Overview Golden Hour" width="100%" /> | <img src="docs/screenshots/02-overview-night.png" alt="HQ Overview Night Mode" width="100%" /> |
+| Warm low-angle sunlight (`sunPos: [-28, 10.5, -20]`), amber horizon scatter, bright sky reflections across the glass curtain walls. | Deep zenith night sky (`#040711`), GLSL twinkling stars, darkened acoustic ceiling slats, elevated skyscraper window glow, and warm pendant task lighting. |
+
+### Engineering Bay (Over-the-Shoulder Live Monitors) & Executive Boardroom
+| Engineering Bay (`Bay` Preset) | Executive Boardroom (`Boardroom` Preset) |
+| :---: | :---: |
+| <img src="docs/screenshots/03-engineering-bay.png" alt="Engineering Bay Over-the-Shoulder View" width="100%" /> | <img src="docs/screenshots/04-boardroom.png" alt="Executive Boardroom View" width="100%" /> |
+| Dual-monitor executive desks with live animated code/terminal `CanvasTexture` screens, brass lamps, aluminum laptops, and beam handoffs into the Holo-Core. | Clean interior view inside the glass boardroom: walnut table, champagne-brass inlay, leather seating, and giant live LED mission pipeline display. |
+
+### Human-in-the-Loop Approval Gate & Sprint Kanban Board
+| HITL Approval Gate + Live Session Terminal | 4-Column Sprint Kanban & PR Board (`B`) |
+| :---: | :---: |
+| <img src="docs/screenshots/05-agent-hitl-drawer.png" alt="Sentinel HITL Approval Gate and Live Terminal" width="100%" /> | <img src="docs/screenshots/06-kanban-board.png" alt="Kanban and PR Board Modal" width="100%" /> |
+| When Sentinel hits a risky policy step, a soft vertical-gradient amber beacon lights up the desk and the approval gate stays pinned at the top of the drawer. | Create issues, filter priorities, inspect CI/PR status badges, advance columns, or dispatch any issue straight to a specific 3D agent. |
+
+### Live Telemetry & Cost Analytics + Accessible 2D Command View
+| Telemetry, Throughput Sparkline & Cost Breakdown | 2D Executive Command View (Fallback / Mobile) |
+| :---: | :---: |
+| <img src="docs/screenshots/07-telemetry.png" alt="Live Telemetry and Cost Analytics Drawer" width="100%" /> | <img src="docs/screenshots/08-2d-command-view.png" alt="2D Executive Command View" width="100%" /> |
+| Real-time tokens/sec SVG sparkline (`vectorEffect="non-scaling-stroke"`), per-agent token & prompt-cache breakdown, and event bus log. | Clean accessible HTML/CSS grid that works effortlessly on mobile, screen readers, low-GPU laptops, or after a `webglcontextlost` event. |
 
 ---
 
 ## 💡 Why I Made This Project
 
-I built **TheAgent Corporate** for three specific reasons that kept frustrating me while building AI products and multi-agent systems:
+I built **TheAgent Corporate** to solve three very real frustrations I hit repeatedly while designing and shipping AI products and multi-agent workflows:
 
-1. **Multi-agent workflows are invisible and hard to reason about.**  
-   When six autonomous roles (planner, architect, coder, security auditor, docs writer, release engineer) pass context back and forth, plain log streams flatten the *spatial* and *causal* structure of the system. You lose intuition for **who is blocked, who handed off what, where human approval is required, and where tokens are actually being spent**.
+1. **Multi-agent workflows are invisible and cognitively flat.**  
+   In a real engineering team, you can glance across a room and immediately feel *who is focused, who is waiting for review, who is talking to whom, and what is blocked*. In typical LLM frameworks, that rich causal graph gets flattened into scrolling monospace stdout. I wanted to restore **spatial intuition** — turning handoffs, bottlenecks, risk gates, and token economics into signals your eyes understand in half a second.
 
-2. **Most impressive 3D agent offices require heavy self-hosted setup before you can see a single pixel.**  
-   Great open-source projects like `dgexplores/agent-office` are built for private SSH-tunneled local machines running real CLI coding agents. That is fantastic for private team workflows — *but* if a curious developer, recruiter, or designer clicks a GitHub link, they hit a wall of setup instructions instead of experiencing the product immediately. I wanted a **zero-friction, globally deployed, interactive browser experience** that loads in under two seconds *while still supporting optional real live AI execution via Bring-Your-Own-Key (BYOK)*.
+2. **Great 3D developer tools often hide behind heavy self-hosting walls.**  
+   Projects like `dgexplores/agent-office` are genuinely awesome when you already have Node 20+, authenticated CLI agents, GitHub tokens, and an SSH-tunneled server configured. *However*, anyone visiting a GitHub repo for the first time just wants to **click a link and experience the system in 1 second**. I designed TheAgent Corporate to boot instantaneously on a global CDN with zero configuration — while keeping an optional **Bring-Your-Own-Key (BYOK)** toggle for real Gemini API execution.
 
-3. **I wanted to prove that web-based 3D graphics can look architecturally refined without megabytes of external 3D assets.**  
-   Every single texture in **TheAgent Corporate** — veined travertine marble, herringbone walnut wood, furniture grain, boucle fabric, illuminated city skyscraper facades, live desk monitors, the giant boardroom presentation screen, and the South Wall Kanban/telemetry dashboard — is **procedurally synthesized in TypeScript on HTML5 `<canvas>` elements** at startup. Combined with physically based rendering (PBR), image-based lighting (IBL), custom GLSL atmospheric sky shaders, ACES Filmic tone mapping, and selective HDR bloom, the entire app stays ultra-lightweight and fast over a CDN.
+3. **I wanted to push how far pure, lightweight procedural 3D can go on the web.**  
+   Instead of downloading 40 MB of `.glb` models and 4K PNG texture packs, **every single visual surface** in this headquarters — veined travertine marble, smoked wide-plank European oak, wood-grain furniture, boucle sofa fabric, city skyscraper window grids, glowing desk monitors, the boardroom presentation wall, the South Wall Kanban board, radial contact shadows, and gradient approval beacons — is **generated mathematically in TypeScript at startup**. The entire production app downloads under ~275 kB gzipped across cacheable chunks.
+
+4. **As a teaching artifact for both 3D graphics and AI engineering.**  
+   Most READMEs hand-wave technical choices ("built with Three.js & React"). I deliberately documented *every* decision, shader equation, performance optimization, security header, and minor term so students, reviewers, and fellow builders can actually learn from reading the repo.
 
 ---
 
-## 🔍 Analysis of `dgexplores/agent-office` & How This Differs
+## 🔍 Inspiration & Comparison with `dgexplores/agent-office`
 
-This project was originally inspired by analyzing [`dgexplores/agent-office`](https://github.com/dgexplores/agent-office). Below is an honest architectural breakdown of what `agent-office` does brilliantly — and how **TheAgent Corporate** deliberately charts its own original direction.
-
-### What `dgexplores/agent-office` Does Well
-- **Real Local PTY Execution:** Uses Node.js (`@lydell/node-pty` + `@xterm/headless`) to spawn real CLI coding agents (`claude`, `codex`, `opencode`, `grok`, `muse`, `dsh`, `pi`, `cursor-agent`) directly in your local git repositories.
-- **Git Worktree Isolation:** Automatically cuts isolated `office/<name>` branches per worker so parallel agents never clobber the same working directory.
-- **Multiplayer Team Features:** Includes WebRTC peer-to-peer voice chat, screen sharing, an embedded Excalidraw whiteboard, and shared SSH-tunneled terminals.
-- **Playful World-Building:** Features a cartoon/toon-shaded building with GitHub cork boards, a merge gong, rooftop DJ, office dogs, golf off the balcony, supercars, and swappable Castle / Space Station themes.
-- **Self-Hosted Cloud Scripts:** Ships provisioning scripts for AWS EC2, Azure VM, Railway, Fly.io, Dokploy, and Coolify over private SSH tunnels.
-
-### Side-by-Side Comparison
+This project was inspired by studying [`dgexplores/agent-office`](https://github.com/dgexplores/agent-office). Here is a transparent breakdown of what `agent-office` excels at and how **TheAgent Corporate** intentionally takes an original architectural path:
 
 | Dimension | `dgexplores/agent-office` | **TheAgent Corporate (This Project)** |
 | :--- | :--- | :--- |
-| **Visual Aesthetic** | Playful cartoon / toon-shaded (`toon.ts`) + external `.glb` Blender props | **Sleek architectural glass-and-walnut PBR headquarters** (Apple Park / Linear HQ inspired) with 100% procedural textures |
-| **Lighting & Shaders** | Toon ramp lighting + dynamic sky/holiday themes | **Full PBR + `RoomEnvironment` IBL (`PMREMGenerator`) + Custom GLSL Sky Dome + `ACESFilmicToneMapping` + Selective `UnrealBloomPass`** |
-| **3D Assets Strategy** | Multiple bundled `.glb` 3D model files (dogs, lounge, kitchen, plants, props) | **Zero external `.glb` assets** — every material, geometry, plant, skyline tower, and screen is generated procedurally in TypeScript |
-| **Deployment Model** | Local CLI or self-hosted VPS/container accessed through private SSH tunnel | **Instant global HTTPS deployment on Vercel Edge CDN** — zero install, zero servers, opens immediately in any browser |
-| **First-Run Experience** | Requires Node 20+, signed-in agent CLI, `gh auth login`, and cloning a repo | **Runs live in 1 second** with deterministic multi-agent simulation, plus optional **browser-side BYOK Gemini 2.5 Flash** mode |
-| **Data Visualization** | Cork boards, desk cards, laptop PTY mirrors | **Central Holo-Core atrium, animated curved Bezier data-flow beams, giant live Kanban/Telemetry wall, and real-time SVG sparklines** |
-| **Collaboration Pattern** | Real CLI workers managing workers via MCP (`office-workers`) & meetings | **Structured Boardroom Protocols** (*Debate & Consensus*, *Red / Blue Security Review*, *Lead & Team Split*, *PR Review Panel*) |
-| **Accessibility / Fallback** | Separate `/lite` 2D HTML interface | **Built-in 2D Executive Command View toggle** + automatic WebGL context-loss recovery + `prefers-reduced-motion` support |
-| **Backend / Secrets** | Node.js server storing sessions, passwords, and GitHub tokens | **Pure client-side SPA** — zero backend database, zero stored secrets; optional BYOK API key stays strictly inside browser `localStorage` |
+| **Visual Style** | Cartoon / toon-shaded office with bundled Blender `.glb` models (dogs, lounge, kitchen, props) | **Sleek architectural glass-and-walnut PBR headquarters** — 100% procedural textures, zero external `.glb` files |
+| **Rendering Pipeline** | Toon ramp shader + dynamic sky & holiday costumes | **PBR + `RoomEnvironment` IBL (`PMREMGenerator`) + Custom GLSL Sky Dome + `ACESFilmicToneMapping` + Selective `UnrealBloomPass`** |
+| **Deployment Model** | Local CLI or self-hosted VPS/container accessed over private SSH tunnel | **Public static SPA on Vercel Edge CDN** — instant HTTPS load globally, zero servers |
+| **Execution Backend** | Node.js server spawning real CLI agents (`claude`, `codex`, `opencode`, `grok`, `muse`, `dsh`, `pi`, `cursor-agent`) via `node-pty` | **Zero-setup deterministic simulation engine** + optional **client-side BYOK Gemini 2.5 Flash** planner |
+| **Data Visualization** | Cork boards, desk status cards, laptop PTY terminal mirrors | **Central Holo-Core atrium, curved Bezier data-flow beams, giant live Kanban/Telemetry wall, and SVG sparklines** |
+| **Collaboration Modes** | Multi-user WebRTC voice, screen sharing, Excalidraw whiteboard, MCP `office-workers` | **Structured Boardroom Protocols** (*Debate & Consensus*, *Red / Blue Review*, *Lead & Team Split*, *PR Review Panel*) |
+| **Fallback / Accessibility** | Separate `/lite` 2D route | **Built-in 2D Executive Command View toggle** + `webglcontextlost` recovery + `prefers-reduced-motion` |
+| **State & Security** | Server stores sessions, passwords, GitHub tokens, and local repos | **100% client-side** — no backend database, no tracking, no stored credentials; BYOK key stays in browser `localStorage` |
 
 ---
 
 ## 🎯 Features & Interactive Zones
 
-### 1. Six Architectural Zones (Instant Camera Fly-Tos)
-- **HQ Overview (`HQ`):** Wide cinematic three-quarter view revealing the entire floorplate, skyline, Holo-Core, both engineering wings, boardroom, and glass vault.
-- **Engineering Bay (`Bay`):** Close-up focus on the executive dual-monitor workstations with live animated terminal screens and articulated typing agents.
-- **Command Atrium (`Core`):** Centered on the stepped basalt-and-brass **Holo-Core** with its rotating polyhedral network, gyro rings, particle aura, and incoming/outgoing data arcs.
-- **Executive Boardroom (`Boardroom`):** Glass-walled meeting suite with walnut conference table, six leather chairs, and a freestanding presentation display streaming live debate turns and phase pipelines.
-- **Server Vault (`Vault`):** Glass-enclosed compute corridor housing four high-density server racks with blinking cyan/emerald fiber-optic status LEDs.
-- **Executive Lounge (`Lounge`):** Boucle lounge sofa, travertine-and-brass coffee table, walnut espresso bar, and architectural indoor fiddle-leaf fig planters.
-- **First-Person Walkthrough (`Walk`):** Free-roam inside the headquarters using `W`, `A`, `S`, `D` (or Arrow keys) plus `Shift` to sprint, clamped smoothly inside the physical floor boundaries.
-
-### 2. Live Mission Orchestrator (Simulation + BYOK Gemini)
-- Launch **3 curated blueprint scenarios** (*Zero-Trust Auth & Edge Rollout*, *60 FPS Graphics & Shader Tune-Up*, *MCP Prompt-Injection Defense*) or type **any custom objective**.
-- Watch agents automatically progress through phases with **curved Bezier energy pulses**, real-time terminal logs, board card transitions, and **token/cost accounting**.
-- Toggle **Live Gemini (BYOK)** to call `gemini-2.5-flash` directly from your browser and generate a real structured multi-agent execution plan on the fly.
-
-### 3. Human-in-the-Loop (HITL) Approval Gates
-- High-risk steps (like promoting production auth policy or rotating gateway keys) **pause execution automatically**.
-- The waiting agent's overhead halo and vertical light pillar pulse **amber**, a subtle alert pill appears at the top of the screen, and pressing **`N`** smoothly flies the camera straight to that desk.
-- Choose **Approve & Ship** (advances mission) or **Request Changes** (loops the agent back to revise), with an optional reviewer note recorded in the terminal log.
-
-### 4. Dynamic Time-of-Day Sky & Lighting Cycle
-Cycle seamlessly through 5 calibrated lighting moods: **Dawn → Day → Golden Hour → Dusk → Night**.
-Each preset smoothly updates:
-- Custom GLSL zenith, horizon, ground, and solar-halo colors
-- Directional sun elevation, color temperature, and intensity
-- Hemisphere sky/ground bounce illumination
-- Exponential atmospheric fog density and tint
-- Renderer tone-mapping exposure
-- Interior warm linear pendant light intensities
-- Exterior city skyscraper window emissive glow (and twinkling night stars!)
-
-### 5. Interactive Kanban Sprint & PR Board (`B`)
-- 4-column board (*Backlog → In Progress → In Review → Done*) mirrored **live onto the 8.6-meter South Wall display inside the 3D scene**.
-- Create new issues with priority tags, advance items across columns, or **dispatch any issue straight to a specific 3D agent**, triggering a data beam from the Holo-Core to their desk.
-
-### 6. Executive Boardroom Protocols (`M`)
-Run four structured multi-agent collaboration workflows inside the glass boardroom:
-- **Debate & Consensus** — proposals, critiques, and a final architectural decision record (ADR)
-- **Red / Blue Review** — adversarial security attack vs. engineering defense rounds
-- **Lead & Team Split** — parallel decomposition across engineering, UX, and release lanes
-- **PR Review Panel** — multi-lens audit (Architecture, Security, UX/A11y, Performance)
-
-### 7. Live Telemetry & Cost Analytics
-- Tracks **Prompt Tokens**, **Completion Tokens**, and **Cached Prompt Tokens** per agent using realistic model pricing tables (`gemini-2.5-pro`, `gemini-2.5-flash`, `claude-sonnet-4`, `claude-haiku-4`, `gpt-4.1-mini`).
-- Renders a **live SVG throughput sparkline** (tokens/sec), cost share bars, event bus log, and mirrors throughput onto the South Wall 3D display.
-
-### 8. Command Palette (`Ctrl+K` / `⌘K`), Audio & 2D Fallback
-- Fuzzy-search any agent, camera zone, lighting mood, or workflow drawer instantaneously.
-- **Procedural Web Audio API soundscape** (strictly **muted by default**): synthesized chimes for clicks, handoffs, approval alerts, and mission completion chords — zero `.mp3` files.
-- **2D Executive Command View** toggle for mobile, low-GPU laptops, or screen-reader accessibility, plus automatic fallback on `webglcontextlost`.
+| Zone / Feature | Key / Trigger | What It Does |
+| :--- | :---: | :--- |
+| **HQ Overview** | `HQ` | Wide interior framing overlooking the glowing Holo-Core, both engineering wings, glass boardroom, and panoramic city skyline |
+| **Engineering Bay** | `Bay` | Over-the-shoulder close-up showing dual live `CanvasTexture` monitors, desk lamps, aluminum laptops, and animated typing agents |
+| **Command Atrium** | `Core` | Centered on the stepped basalt-and-brass **Holo-Core** with rotating polyhedron, gyro rings, particle aura, and active energy arcs |
+| **Executive Boardroom** | `Boardroom` / `M` | Unobstructed interior shot of the walnut conference table, brass inlay, leather seating, and giant live mission/debate LED screen |
+| **Server Vault** | `Vault` | Glass-enclosed compute corridor housing four server racks with animated cyan/emerald fiber-optic LEDs |
+| **Executive Lounge** | `Lounge` | Boucle sofa, travertine-and-brass coffee table, walnut espresso bar, and procedural fiddle-leaf fig planters |
+| **Walkthrough Mode** | `Walk` / `WASD` | First-person exploration across the floorplate (`Shift` sprints); clamped cleanly inside architectural wall bounds |
+| **Mission Launcher** | `Launch Mission` | Run 3 curated multi-agent scenarios or any custom objective in **Instant Sim** or **Live Gemini (BYOK)** mode |
+| **HITL Approval Gate** | `N` | Jumps directly to any paused agent (amber halo + soft gradient spotlight cone) to **Approve & Ship** or **Request Changes** |
+| **Kanban & PR Board** | `B` | 4-column board synced live to the 8.6 m South Wall display inside the 3D scene; dispatch any issue directly to an agent |
+| **Telemetry & Cost** | Activity icon | KPI cards, live SVG throughput sparkline, per-agent input/output/cache token bars, and event bus history |
+| **Command Palette** | `Ctrl+K` / `⌘+K` | Fuzzy-search any agent, camera preset, lighting mood, or workflow drawer instantaneously |
+| **Time-of-Day Lighting** | Sun/Moon icon | Smoothly cycles **Dawn → Day → Golden → Dusk → Night** across sky shader, sun rig, fog, wood tint, pendants & skyscraper windows |
+| **Render Quality** | Settings (`⚙️`) | Switch between **Ultra** (`DPR ≤ 2.0`), **High** (`DPR ≤ 1.5`), and **Balanced** (`DPR 1.0`, no bloom/shadows) |
+| **Procedural Audio** | Settings (`⚙️`) | Opt-in synthesized Web Audio API chimes (muted by default; zero `.mp3`/`.wav` assets) |
+| **2D Command View** | Grid icon | Responsive accessible 2D dashboard for mobile, screen readers, low-GPU hardware, or WebGL context loss |
 
 ---
 
@@ -160,335 +166,413 @@ Run four structured multi-agent collaboration workflows inside the glass boardro
 
 ```mermaid
 flowchart TB
-    subgraph UI["React 18/19 Glass HUD Layer (src/components/)"]
-        TB["TopBar & Zone Switcher"]
+    subgraph UI["React 19.3.1 Glass HUD Layer (src/components/)"]
+        TB["TopBar + Mobile Zone Strip"]
         AD["AgentDrawer (Terminal + HITL Gate)"]
         BD["BoardDrawer (Kanban & PRs)"]
         BR["BoardroomDrawer (Meeting Protocols)"]
         TD["TelemetryDrawer (Cost & Sparkline)"]
+        MM["MissionModal (Sim / BYOK Gemini)"]
         CP["CommandPalette (Ctrl+K)"]
+        SD["SettingsDrawer (Sky, Quality, Key)"]
         LM["LiteModeView (2D Fallback)"]
     end
 
-    subgraph SIM["Decoupled Simulation Core (src/simulation/)"]
-        SE["CorporateSimulationEngine<br/>(Deterministic State Machine + Emitter)"]
-        RO["roster.ts (6 Agents + Pricing)"]
+    subgraph SIM["Pure TypeScript Simulation Core (src/simulation/)"]
+        SE["CorporateSimulationEngine<br/>(Deterministic State Machine + Pub-Sub)"]
+        RO["roster.ts (6 Agents + Pricing Table)"]
         SC["scenarios.ts (Missions + Meetings)"]
         GM["gemini.ts (Optional BYOK REST Client)"]
     end
 
-    subgraph SCENE["Decoupled Three.js PBR Engine (src/scene/)"]
-        EN["CorporateSceneEngine<br/>(Renderer + EffectComposer + OrbitControls)"]
+    subgraph SCENE["Decoupled Three.js 0.188 PBR Engine (src/scene/)"]
+        EN["CorporateSceneEngine<br/>(WebGL + EffectComposer + OrbitControls)"]
         MT["materials.ts (Procedural PBR Maps)"]
         SK["sky.ts (GLSL Sky + Instanced Skyline)"]
         AR["architecture.ts (Walls, Vault, Baffles)"]
         HC["holocore.ts (Atrium Polyhedral Core)"]
         AG["agents.ts (6 Articulated Rigs + Halos)"]
+        PL["plants.ts (Shared-Geo Greenery + Dispose)"]
         DB["dataBeams.ts (Quadratic Bezier Arcs)"]
-        SR["screens.ts (Dynamic CanvasTextures)"]
+        SR["screens.ts (4 Hz CanvasTextures)"]
     end
 
-    AUD["audio/sound.ts<br/>(Procedural Web Audio)"]
+    AUD["audio/sound.ts<br/>(Web Audio Oscillator Synth)"]
 
-    UI -->|"Dispatch Actions<br/>(approve, launch, move)"| SE
-    GM -->|"Structured JSON Plan"| SE
-    SE -->|"Immutable Snapshot Push"| UI
+    UI -->|"Dispatch Actions"| SE
+    GM -->|"Validated JSON Plan"| SE
+    SE -->|"Immutable Snapshot"| UI
     SE -->|"Snapshot Sync"| EN
-    SE -->|"Synthesized Events"| AUD
-    EN -->|"Raycast Click & 2D Projected Labels"| UI
-    EN --> MT & SK & AR & HC & AG & DB & SR
+    SE -->|"UI / Gate / Complete Events"| AUD
+    EN -->|"Raycast Click & 30 Hz 2D Labels"| UI
+    EN --> MT & SK & AR & HC & AG & PL & DB & SR
 ```
 
-### Multi-Agent Mission Execution State Machine
+### Multi-Agent Mission Lifecycle (State Machine)
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Idle: HQ Boots
+    [*] --> Idle: HQ Initialized
     Idle --> Working: Launch Mission / Assign Issue
-    Working --> Working: Stream Logs & Update Progress (0% -> 96%)
+    Working --> Working: Stream Logs & Advance Progress (0% -> 96%)
     Working --> Collaborating: Boardroom Protocol Convened
-    Collaborating --> Idle: Decision Artifact Written
-    Working --> WaitingApproval: Risky Step Reaches HITL Gate
-    WaitingApproval --> Working: Operator Requests Changes
-    WaitingApproval --> NextPhase: Operator Approves & Ships
+    Collaborating --> Idle: Decision Record Generated
+    Working --> WaitingApproval: Risky Step Triggers HITL Gate
+    WaitingApproval --> Thinking: Operator Clicks Request Changes
+    Thinking --> Working: Revise & Continue Phase
+    WaitingApproval --> NextPhase: Operator Clicks Approve & Ship
     Working --> NextPhase: Step Complete (No Gate)
-    NextPhase --> Working: More Phases Remain
-    NextPhase --> Completed: Final Release Phase Done
+    NextPhase --> Working: More Phases Remaining
+    NextPhase --> Completed: Final Release Phase Shipped
     Completed --> Idle: Ready for Next Mission
 ```
 
-### Why Decouple `src/scene/` and `src/simulation/` from React?
-Putting a 60 FPS WebGL render loop or `requestAnimationFrame` math inside React `useState` causes massive **reconciliation overhead** (re-rendering DOM trees 60 times every second).  
-In **TheAgent Corporate**:
-- `CorporateSceneEngine` owns **100% of Three.js objects, shaders, textures, controls, and the `requestAnimationFrame` loop**.
-- `CorporateSimulationEngine` owns **100% of business state, token math, mission phases, Kanban items, and event logs**.
-- `App.tsx` is merely a thin **subscription bridge**: React only re-renders when a throttled snapshot changes (~4–10 Hz during active missions) or when projected 2D screen-space label coordinates tick (~30 Hz).
+### Architectural Principle: Strict Decoupling
+Placing a 60 FPS WebGL loop inside React `useState` forces React to reconcile DOM trees 60 times every second, causing frame stutter and unnecessary garbage collection. Instead:
+- **`src/scene/`** owns **100%** of Three.js meshes, shaders, textures, controls, GPU memory, and the `requestAnimationFrame` loop.
+- **`src/simulation/`** owns **100%** of business logic, agent states, token/cost math, Kanban data, and event streams — runnable in plain Node.js inside Vitest with **zero DOM mocks**.
+- **`src/App.tsx`** is a thin **subscription bridge**: React only updates when the simulation emits a change (roughly 4–10 Hz) or when projected 2D agent pill coordinates refresh (~30 Hz).
 
 ---
 
 ## 🛠 Tech Stack — Exhaustive Deep Dive
 
-Every single technology in this repository was chosen intentionally. Below is **what it is**, **why it was chosen**, **how it works here under the hood**, and **what alternatives were considered**.
+Every version listed below matches the exact resolved dependency in `package-lock.json`.
 
 ### 1. Core Language & Runtime
-| Technology | Version | Role |
+
+| Technology | Exact Version | Category | Why Chosen & How It Works Here |
+| :--- | :---: | :--- | :--- |
+| **TypeScript** | `7.1.2` | Language / Type Checker | Runs with `"strict": true`, `"noUnusedLocals": true`, `"noUnusedParameters": true`, and `"noFallthroughCasesInSwitch": true`. Every `AgentId`, `BoardStatus`, `TimeOfDayPreset`, `LogEntry['level']`, and disposal contract is verified at compile time via `tsc --noEmit` before Vite ever builds. |
+| **ECMAScript 2022** | `ES2022` | JS Target | Modern native target enabling class fields, optional chaining, nullish coalescing, `Array.prototype.at`, and clean async/await without shipping bloated Babel polyfills. |
+| **Node.js** | `24.x` (`>=20`) | Build / Test Runtime | Powers the local Vite dev server, production bundling, lockfile management, and Vitest test execution. |
+
+**Alternative Considered:** Plain JavaScript — rejected because 3D scene graphs, raycaster `userData`, GLSL uniforms, and multi-agent state transitions easily produce silent runtime bugs without strict structural typing.
+
+---
+
+### 2. Frontend UI Framework & Iconography
+
+| Technology | Exact Version | Category | Why Chosen & How It Works Here |
+| :--- | :---: | :--- | :--- |
+| **React** | `19.3.1` | UI Library | Declarative rendering for the floating glass HUD, live terminal drawer, Kanban board, boardroom panel, command palette, and 2D fallback view. Runs inside `<StrictMode>` to surface unsafe side-effect bugs during development. |
+| **React DOM** | `19.3.1` | DOM Renderer | Mounts the React tree to `#root` using `createRoot()` concurrent rendering. |
+| **Lucide React** | `1.97.0` | Icon System | Crisp 24×24 stroke-based vector icons (`stroke-width: 2`). Every imported icon is individually tree-shaken by Rollup so unused icons never enter `dist/`. |
+| **Google Fonts** | CSS2 API | Typography | Three intentional typographic roles: **`Space Grotesk`** (architectural geometric headings), **`Inter`** (high-legibility UI body text), and **`JetBrains Mono`** (tabular monospace terminal logs, branch names, and cost metrics). |
+
+**Alternative Considered:** Redux / Zustand — rejected because our `CorporateSimulationEngine` already implements a clean **Pub-Sub / Observer store** in ~30 lines of TypeScript, avoiding extra bundle weight and keeping tests framework-free.
+
+---
+
+### 3. 3D Graphics, Shading & Rendering Engine
+
+| Technology / API | Exact Version | Category | Why Chosen & How It Works Here |
+| :--- | :---: | :--- | :--- |
+| **Three.js** | `0.188.0` | WebGL2 3D Engine | Core scene graph, geometries, PBR materials, lights, shadows, math primitives (`Vector3`, `Color`, `QuadraticBezierCurve3`, `Object3D`), and explicit `.dispose()` memory management. |
+| **`OrbitControls`** | `three/examples/jsm` | Camera Rig | Smooth damped spherical orbiting (`dampingFactor: 0.06`), zoom clamping (`minDistance: 2.4`, `maxDistance: 16.5`), and polar angle floor guard (`maxPolarAngle: Math.PI * 0.485`) so the camera never dips beneath the marble slab. |
+| **`RoomEnvironment`** | `three/examples/jsm` | Virtual Studio IBL | Synthesizes a physically balanced studio room (softboxes + neutral bounce panels) purely in code so brass trim, brushed aluminum, and glass panes show realistic reflections with **zero `.hdr` downloads**. |
+| **`PMREMGenerator`** | Three.js Core | Pre-filtered Env Map | Converts `RoomEnvironment` into a mipmapped radiance map (`scene.environment`) indexed by material roughness: mirror-smooth metals reflect crisp highlights while matte oak reflects soft diffuse ambient light. |
+| **`EffectComposer`** | `three/examples/jsm` | Post-Processing Pipeline | Manages offscreen floating-point framebuffer render targets so multiple fullscreen GPU passes execute sequentially. |
+| **`RenderPass`** | `three/examples/jsm` | Base Pass | Renders the entire 3D scene into the composer's HDR buffer. |
+| **`UnrealBloomPass`** | `three/examples/jsm` | Selective HDR Bloom | Extracts bright pixels exceeding `threshold: 1.15`, blurs them across mip levels (`radius: 0.38`), and blends them back (`strength: 0.24`). Because walls, wood, and sunlit monitors stay below `1.15`, **only** true HDR emissive LEDs, the Holo-Core, beams, and night windows glow. |
+| **`OutputPass`** | `three/examples/jsm` | Tone Map + Output | Applies `ACESFilmicToneMapping` and linear-to-`SRGBColorSpace` encoding as the final display pass. |
+| **Custom GLSL `ShaderMaterial`** | WebGL Shading Language | Sky Dome | Computes smooth zenith/horizon/ground color interpolation, dual-exponent solar/lunar scattering halos, and procedural twinkling starfields strictly in dark presets. |
+| **HTML5 2D `<canvas>`** | Browser Native | Procedural Textures & Live UI | Powers BOTH static PBR maps (`travertineFloor`, `walnutFloor`, `walnutFurniture`, `boucleFabric`, `skylineWindowMap`, contact shadows, spotlight alpha gradient) AND live dynamic 4 Hz displays (6 agent monitors, boardroom screen, Kanban/telemetry wall). |
+
+**Why Raw Three.js instead of React Three Fiber (R3F)?**
+1. Direct, deterministic control over `EffectComposer`, `PMREMGenerator`, `InstancedMesh` matrices, and manual `.dispose()` cleanup without React reconciler lifecycle surprises.
+2. Zero peer-dependency friction with cutting-edge **React 19.3.1** and **TypeScript 7.1.2**.
+3. Smaller bundle size and zero wrapper overhead in the per-frame `requestAnimationFrame` loop.
+
+---
+
+### 4. Styling, Layout & Accessibility
+
+| Technology | Exact Version | Category | Why Chosen & How It Works Here |
+| :--- | :---: | :--- | :--- |
+| **Tailwind CSS** | `4.3.5` | Utility CSS | Uses the new Oxide Rust CSS engine for near-instant compilation and native `@theme` font tokens inside `src/index.css`. Zero runtime JS overhead. |
+| **`@tailwindcss/vite`** | `4.3.5` | Vite Plugin | Integrates Tailwind v4 directly into Vite's module graph without requiring a separate `postcss.config.js` or `tailwind.config.js`. |
+| **CSS Glassmorphism** | Native CSS | Visual Language | Combines diagonal translucent slate gradients (`rgba(13,19,31,0.78)`), `backdrop-filter: blur(20px) saturate(140%)`, hairline `rgba(148,163,184,0.16)` borders, and `inset 0 1px 0 rgba(255,255,255,0.08)` top-edge specular highlights to mirror physical architectural glass. |
+| **`@media (prefers-reduced-motion)`** | CSS Media Query | Accessibility | Respects OS accessibility settings by disabling pulsing rings and slide-in animations when reduced motion is enabled. |
+
+---
+
+### 5. Build, Bundling, Code Splitting & Testing
+
+| Technology | Exact Version | Category | Why Chosen & How It Works Here |
+| :--- | :---: | :--- | :--- |
+| **Vite (Rolldown)** | `8.4.6` | Dev Server & Bundler | Native ESM dev server with instant HMR, plus Vite 8's Rust-powered Rolldown production bundler (`vite build` completes in **~3.5 seconds**). |
+| **`@vitejs/plugin-react`** | `6.4.0` | React Transform | Enables React Fast Refresh during development and optimized automatic JSX runtime in production. |
+| **Rolldown `codeSplitting.groups`** | `vite.config.ts` | Bundle Optimization | Vite 8 replaces legacy object `manualChunks` with `output.codeSplitting.groups`. Splitting `three` (`151 kB` gzip) and `react` (`68 kB` gzip) separately from app code (`46 kB` gzip) keeps repeat deploys blazing fast because browsers reuse cached vendor chunks. |
+| **Vitest** | `5.1.2` | Unit Testing | Shares Vite's native ESM & TypeScript resolver so unit tests execute in ~20 ms with zero Babel/Jest configuration. |
+
+---
+
+### 6. Optional AI, Browser Audio & Deployment Infrastructure
+
+| Technology | Category | Role & Details |
 | :--- | :--- | :--- |
-| **TypeScript** | `5.x` (`strict: true`) | Static type safety across 3D scene contracts, simulation state machines, and React props |
-| **ECMAScript 2022** | `ES2022` | Modern native browser target (zero heavy polyfills) |
-| **Node.js** | `24.x` (supports `>=20`) | Build tooling, Vite dev server, and Vitest test runner |
+| **Google Gemini REST API (`gemini-2.5-flash`)** | Optional AI (BYOK) | Called directly from the user's browser with `responseMimeType: "application/json"` to generate structured 5–6 phase mission plans with logs and an approval gate. |
+| **Web Audio API** | Procedural Sound | Synthesizes crisp clicks, handoffs, ascending fifth approval alerts, and major-9th completion chords mathematically using `OscillatorNode` + exponential `GainNode` envelopes. **Muted by default.** |
+| **`ResizeObserver`** | Layout API | Tracks container resize smoothly so WebGL viewport, camera aspect ratio, `EffectComposer`, and `UnrealBloomPass` resolution stay pixel-accurate without `window.resize` lag. |
+| **`localStorage`** | Client Persistence | Stores **only** the optional user-entered Gemini API key (`theagent_corporate_gemini_key`). Zero cookies, zero tracking identifiers. |
+| **Vercel Edge Network** | Hosting / CDN | Global HTTPS/TLS delivery with HTTP/2 & HTTP/3, Brotli/Gzip compression, and atomic immutable deployments. |
+| **`vercel.json`** | Edge Config | Configures SPA rewrites (`/(.*) → /index.html`), 1-year immutable asset caching (`Cache-Control: public, max-age=31536000, immutable`), `X-Content-Type-Options: nosniff`, and `Referrer-Policy: strict-origin-when-cross-origin`. |
 
-- **Why TypeScript in Strict Mode?** With `strict: true`, `noUnusedLocals: true`, and `noUnusedParameters: true`, mismatches between `AgentId`, `BoardStatus`, `TimeOfDayPreset`, and Three.js disposal hooks fail at compile time instead of silently breaking inside a WebGL render loop.
-
-### 2. UI Framework
-| Technology | Role |
-| :--- | :--- |
-| **React** (`react` + `react-dom`) | Declarative UI layer for glassmorphic HUD drawers, Kanban board, command palette, and 2D fallback |
-| **Lucide React** | Crisp, tree-shakeable SVG vector icon library |
-| **Google Fonts** (`Space Grotesk`, `Inter`, `JetBrains Mono`) | Architectural display typography, clean UI body copy, and razor-sharp monospace terminal logs |
-
-- **Why React without heavy state libraries (Redux/Zustand)?** Our `CorporateSimulationEngine` already implements the classic **Observer / Pub-Sub pattern** in ~30 lines of pure TypeScript. React simply calls `engine.subscribe(setSnapshot)` inside a `useEffect`. Zero extra state-management bundle bloat, and the simulation core can be tested directly in Node.js with zero DOM mocks.
-
-### 3. 3D Graphics & Rendering Stack
-| Technology | Role |
-| :--- | :--- |
-| **Three.js** | Raw WebGL2 3D rendering engine with full manual control over passes, shaders, instancing, and memory disposal |
-| **`OrbitControls`** | Damped spherical camera orbiting, zooming, and panning with polar-angle floor clamping |
-| **`RoomEnvironment` + `PMREMGenerator`** | Physically plausible prefiltered environment map for realistic metallic & glass reflections (IBL) |
-| **`EffectComposer` + `RenderPass` + `UnrealBloomPass` + `OutputPass`** | Multi-pass post-processing pipeline providing selective HDR bloom exclusively on bright emissive elements |
-| **Custom GLSL `ShaderMaterial`** | Atmospheric sky dome with zenith/horizon/ground interpolation, solar halo scattering, and twinkling night stars |
-| **HTML5 2D Canvas (`CanvasTexture`)** | Procedural PBR texture generation (diffuse, roughness, bump) AND live 3D display rendering |
-
-- **Why raw Three.js instead of React Three Fiber (R3F)?**  
-  R3F is fantastic for declarative React-first scenes (in fact, it shines in smaller component trees). For **TheAgent Corporate**, however, raw Three.js gave us direct, deterministic lifecycle control over `EffectComposer`, `PMREMGenerator`, `InstancedMesh` matrix updates, `CanvasTexture` throttling, raycasting hit boxes, and explicit `.dispose()` cleanup on every single geometry, material, and render target — preventing subtle React-reconciler remount bugs and WebGL memory leaks.
-
-### 4. Styling & Design System
-| Technology | Role |
-| :--- | :--- |
-| **Tailwind CSS v4** (`@tailwindcss/vite`) | Zero-runtime CSS utility engine using the new Oxide Rust compiler |
-| **Custom CSS Glassmorphism** | Layered translucent panels using `backdrop-filter: blur(20px) saturate(140%)`, subtle specular top inner borders, and deep drop shadows |
-| **`prefers-reduced-motion` Media Query** | Disables pulsing and sliding keyframe animations for users sensitive to motion |
-
-- **Why Tailwind v4 with `@tailwindcss/vite`?** v4 eliminates the legacy `tailwind.config.js` boilerplate, compiles CSS orders of magnitude faster, and plugs directly into Vite as a native plugin.
-
-### 5. Build, Bundling & Code Splitting
-| Technology | Role |
-| :--- | :--- |
-| **Vite 8 (powered by Rolldown)** | Lightning-fast ESM dev server with HMR and production bundler |
-| **Custom `codeSplitting.groups`** | Isolates `three` (`~617 kB` raw / `~151 kB` gzip) and `react` (`~217 kB` raw / `~68 kB` gzip) into independent long-term cacheable CDN chunks |
-
-- **Why isolate `three.js` into its own chunk?** Application UI code (`index.js`, only `~45 kB` gzipped) changes far more often than the 3D engine. By splitting `three` into a separate content-hashed file served with `Cache-Control: public, max-age=31536000, immutable`, returning visitors never re-download the 3D engine when a UI feature ships!
-
-### 6. Testing & Verification
-| Technology | Role |
-| :--- | :--- |
-| **Vitest** | Fast native Vite-integrated unit test runner |
-| **`tsc --noEmit`** | Full TypeScript strict compilation verification without emitting JS files |
-
-- Current unit test coverage (`tests/simulation.test.ts`) verifies agent initialization, HITL approval gate pause/resume cycles, token & prompt-cache cost arithmetic, Kanban issue creation/dispatch, and full boardroom meeting scripts through artifact generation.
-
-### 7. Optional AI & Audio APIs
-| Technology | Role |
-| :--- | :--- |
-| **Google Gemini REST API (`gemini-2.5-flash`)** | Optional browser-side BYOK structured JSON mission planning (`responseMimeType: "application/json"`) |
-| **Web Audio API (`AudioContext`, `OscillatorNode`, `GainNode`)** | Pure mathematical sound synthesis for UI clicks, handoffs, approval alerts, and completion chords |
-
-### 8. Deployment & Hosting Infrastructure
-| Technology | Role |
-| :--- | :--- |
-| **Vercel Edge Network** | Global static SPA hosting with automatic HTTPS/TLS, HTTP/2 & HTTP/3, Brotli compression, and instant immutable asset caching |
-| **`vercel.json`** | Explicit SPA rewrites (`/(.*) -> /index.html`), immutable `/assets/` cache headers, `X-Content-Type-Options: nosniff`, and `Referrer-Policy` |
-| **GitHub** | Version control, open-source documentation, and source repository |
+### Production Bundle Breakdown (Actual `vite build` Output)
+| Asset | Raw Size | Gzipped Size | Cache Policy |
+| :--- | :---: | :---: | :--- |
+| `dist/index.html` | `1.83 kB` | `0.93 kB` | Revalidated on deploy |
+| `dist/assets/index-*.css` | `50.87 kB` | `8.98 kB` | `immutable` (1 year) |
+| `dist/assets/index-*.js` (app code) | `150.59 kB` | `46.14 kB` | `immutable` (1 year) |
+| `dist/assets/react-*.js` (`react` + `react-dom`) | `217.57 kB` | `68.01 kB` | `immutable` (1 year) |
+| `dist/assets/three-*.js` (`three`) | `617.06 kB` | `151.47 kB` | `immutable` (1 year) |
+| **Total First Load** | **`1,037.6 kB`** | **`~275.53 kB`** | Cached individually by content hash |
 
 ---
 
-## 🎨 3D Graphics & Rendering Pipeline Explained
+## 🎨 3D Graphics & Rendering Pipeline (Step by Step)
 
-Every frame rendered inside **TheAgent Corporate** passes through the following pipeline:
+Every single frame runs through these six stages:
 
+```text
+Stage 1 — CPU Update & Simulation Sync
+  ├─ Clamp frame delta dt = max(0, min(0.05, elapsed))
+  ├─ Smoothly lerp camera & OrbitControls target (exponential damping)
+  ├─ Update GLSL sky uniform (uTime) for night star twinkle
+  ├─ Rotate Holo-Core icosahedron, gyro rings & particle halo
+  ├─ Animate 6 articulated agents (breathing, typing arm oscillation, approval bounce)
+  ├─ Advance glowing data packets along QuadraticBezierCurve3 tubes
+  ├─ Toggle a server rack fiber-optic LED in the Glass Vault
+  └─ Repaint dynamic CanvasTextures at ~4 Hz (monitors, boardroom wall, Kanban wall)
+
+Stage 2 — Shadow Map Pass (GPU)
+  └─ DirectionalLight renders PCFSoftShadowMap (2048×2048) covering [-22..22] × [-18..18]
+
+Stage 3 — Scene Render Pass (GPU -> Offscreen HDR Buffer)
+  ├─ Sky Dome (BackSide sphere, depthWrite: false)
+  ├─ Instanced City Skyline (68 towers -> 1 draw call)
+  ├─ Travertine slab, smoked oak wings, brass inlays, glass curtain walls
+  ├─ Instanced Ceiling Baffles (17 blades -> 1 draw call) & Wall Slats (1 draw call)
+  ├─ Glass Boardroom, Server Vault, Executive Lounge, Espresso Bar, Plants
+  ├─ 6 Executive Desks + Dual Monitors + Articulated Agents + Contact Shadows
+  └─ Transparent Glass, Gradient Spotlight Cones & Additive Bezier Data Beams
+
+Stage 4 — Selective HDR Bloom (UnrealBloomPass)
+  ├─ Luminance threshold = 1.15 (walls & sunlit steel stay glare-free; HDR emissives bloom)
+  ├─ Strength = 0.24 | Radius = 0.38
+  └─ Automatically disabled in Balanced quality preset
+
+Stage 5 — Tone Mapping & Output (OutputPass)
+  ├─ ACESFilmicToneMapping compresses HDR light energy cinematically
+  └─ Linear -> sRGB gamma conversion for true-to-life monitor colors
+
+Stage 6 — 3D-to-2D Label Projection (30 Hz)
+  └─ Projects each agent's 3D world anchor through the camera matrix to crisp CSS pill coordinates
 ```
-1. Simulation & Animation Update (CPU)
-   ├─ Update Sky Uniforms (uTime)
-   ├─ Rotate Holo-Core Icosahedron, Gyro Rings & Particle Halo
-   ├─ Animate Articulated Agents (breathing, typing arms, head gaze, approval jump)
-   ├─ Advance Data Packets along Quadratic Bezier Curves
-   └─ Throttled 4 Hz CanvasTexture Redraws (monitors, boardroom screen, Kanban wall)
-
-2. Shadow Map Pass (GPU)
-   └─ PCFSoftShadowMap (2048×2048) rendered from the directional sun/moon light
-
-3. Main Scene Render Pass (GPU -> Offscreen HDR Buffer)
-   ├─ Sky Dome (GLSL BackSide shader)
-   ├─ Instanced Skyline (68 towers -> 1 draw call)
-   ├─ Architecture (travertine floor, walnut inlays, glass curtain walls, instanced baffles & slats)
-   ├─ Furniture, Server Vault, Lounge & Plants
-   ├─ 6 Executive Desks + Articulated Agents + Halos
-   └─ Transparent Glass & Additive Bezier Energy Arcs
-
-4. Selective Bloom Post-Processing (UnrealBloomPass)
-   ├─ Threshold = 0.92  (ONLY bright emissive LEDs, Holo-Core, beams & night windows glow!)
-   ├─ Strength  = 0.28  (subtle architectural polish, never muddy or radioactive)
-   └─ Radius    = 0.42
-
-5. Tone Mapping & Color Space Output (OutputPass)
-   ├─ ACESFilmicToneMapping (cinematic highlight roll-off)
-   └─ Linear-to-sRGB conversion for accurate monitor colors
-
-6. Screen-Space Projection (30 Hz)
-   └─ Projects 3D agent label anchors to crisp 2D HTML pill coordinates
-```
-
-### Key Performance Optimizations Built In
-- **`InstancedMesh` Batching:** 68 city skyline towers, 17 acoustic ceiling baffles, and 60+ south-wall walnut slats each render in **1 single draw call** instead of 150+.
-- **DPR Clamping:** Caps `devicePixelRatio` at `2.0` (`Ultra`), `1.5` (`High`), or `1.0` (`Balanced`) so 4K/Retina laptops don't render 4× unnecessary pixels.
-- **Throttled `CanvasTexture` Uploads:** Dynamic screens repaint at ~4 Hz instead of 60 Hz, cutting CPU→GPU texture upload bandwidth by **93%**.
-- **Visibility Pause:** Automatically skips rendering when `document.hidden === true` (background browser tabs consume ~0% GPU).
-- **Explicit Memory Disposal:** Every geometry, material, texture, shader, render target, and event listener is disposed cleanly in `CorporateSceneEngine.dispose()`.
 
 ---
 
-## ⚙️ Multi-Agent State Machine & BYOK Gemini Mode
+## 🔬 Minor Engineering Details & Why They Matter
 
-### How Simulation Cost Pricing Works
-Every step in a mission carries a realistic `tokenDelta` (`prompt`, `completion`, `cached`). `calculateCostUsd()` applies published per-1M-token rates:
+Small engineering choices make a massive difference between a buggy demo and a rock-solid production app. Here are the subtle details baked into **TheAgent Corporate**:
 
-```
-costUsd = (promptTokens × rate.input + completionTokens × rate.output + cachedTokens × rate.cached) / 1,000,000
-```
+1. **Clamping `dt` to `[0, 0.05]` (`src/scene/engine.ts`):**  
+   On the very first `requestAnimationFrame` callback, `now` can occasionally be *slightly less* than `performance.now()` recorded during construction. Previously, a negative `dt` made `elapsedSec` negative, which made `Math.floor(elapsedSec * 9) % leds.length` evaluate to `-1` and throw `TypeError: Cannot read properties of undefined (reading 'material')`! Clamping `dt = Math.max(0, Math.min(0.05, ...))` both prevents negative indices **and** stops huge animation jumps when returning to a backgrounded browser tab.
+2. **Clamping GLSL `pow()` bases strictly positive (`src/scene/sky.ts`):**  
+   In the GLSL ES specification, `pow(x, y)` is **undefined when `x <= 0.0`** — which can produce black or `NaN` pixels across the horizon on strict DirectX/ANGLE/Metal GPU drivers. Wrapping bases in `pow(max(h, 0.0001), 0.52)` makes the sky shader portable across every GPU.
+3. **Framerate-independent camera glide (`1 - Math.exp(-5.2 * dt)`):**  
+   A naive `camera.position.lerp(goal, 0.08)` moves *twice as fast* on a 120 Hz monitor compared to a 60 Hz monitor. Using exponential decay `1 - Math.exp(-k * dt)` guarantees **identical physical glide speed** at 30, 60, 120, or 240 FPS.
+4. **Why `depthWrite: false` and `side: THREE.DoubleSide` on glass panes:**  
+   Transparent panes must not write into the depth buffer (`depthWrite: false`), otherwise objects *behind* a glass wall disappear due to Z-buffer culling. `DoubleSide` ensures glass partitions stay visible from both inside the Boardroom/Vault and outside on the main floor.
+5. **Soft gradient `alphaMap` on approval beacons (`src/scene/agents.ts`):**  
+   A solid translucent cylinder cuts harshly across desks and monitor backs. Painting a vertical `16×128` linear gradient onto a `CanvasTexture` `alphaMap` fades the amber approval spotlight smoothly from the overhead halo down to `0%` opacity.
+6. **Procedural radial contact shadows under every desk:**  
+   Real shadow maps (`PCFSoftShadowMap`) miss subtle micro-occlusion right where desk legs meet floors. Placing a soft radial gradient disc at `y = 0.022` anchors every workstation convincingly to the smoked-oak floor with near-zero GPU cost.
+7. **Deterministic pseudo-random generators (`mulberry32` + seeded sine hash):**  
+   Wood grain, travertine veining, skyline windows, and indoor plant leaf tilts use **seeded deterministic randomness** rather than `Math.random()`. Textures and plants look identical and intentional on every load, across every user's browser.
+8. **Throttled `CanvasTexture` uploads (~4 Hz):**  
+   Uploading eight 512–1024 px canvases to the GPU 60 times a second wastes enormous memory bandwidth. Throttling repaints to every `250 ms` cuts upload traffic by **~93%** while keeping terminal streams snappy and legible.
+9. **Separate `drawerScrollRef` vs. `logBoxRef` (`src/components/AgentDrawer.tsx`):**  
+   Using `scrollIntoView()` on new terminal lines used to yank the *entire outer drawer* downward, clipping Sentinel's **Human-in-the-Loop Gate** header above the viewport fold! Scrolling **only** the inner terminal container keeps approval buttons permanently anchored at the top.
+10. **GPU-composited `translate3d()` for floating agent labels (`src/App.tsx`):**  
+    Positioning projected nameplates via `transform: translate3d(x, y, 0)` instead of `left`/`top` avoids triggering browser layout recalculation every frame, keeping overlays silky smooth on the GPU compositor thread.
+11. **`vectorEffect="non-scaling-stroke"` on SVG sparklines (`src/components/TelemetryDrawer.tsx`):**  
+    Because the sparkline uses `preserveAspectRatio="none"` to fill any drawer width, stroke widths would normally stretch horizontally into thick blobs. `vectorEffect="non-scaling-stroke"` locks line thickness at a crisp `2px` regardless of screen size.
+12. **Shadow Acne Prevention (`shadow.bias` & `shadow.normalBias`):**  
+    Floating-point depth rounding causes striped self-shadow artifacts ("shadow acne"). Setting `bias: -0.0005` and `normalBias: 0.02` eliminates stripes cleanly without detaching shadows ("peter-panning").
+13. **Anisotropic Filtering (`anisotropy = 8`):**  
+    Floor planks and travertine tiles viewed at grazing angles normally blur into mush. `anisotropy = 8` keeps seams sharp all the way across the room to the skyline curtain wall.
+14. **Explicit GPU Resource Disposal (`dispose()`):**  
+    Browsers do not automatically garbage-collect WebGL buffers, textures, or shaders. Every scene module (`materials`, `sky`, `architecture`, `holocore`, `screens`, `furniture`, `agents`, `plants`, `dataBeams`) implements explicit `.dispose()` cleanup so toggling 2D↔3D mode repeatedly leaks **zero bytes of VRAM**.
+15. **Tab-Visibility Render Pause (`if (document.hidden) return`):**  
+    When a user switches browser tabs, the render loop pauses immediately and resets `lastTime` so background tabs consume near-zero GPU and battery.
+16. **Security Headers in `vercel.json`:**  
+    `X-Content-Type-Options: nosniff` prevents browsers from MIME-sniffing files into executable scripts; `Referrer-Policy: strict-origin-when-cross-origin` protects query/path context when following outbound links.
+17. **Safe React Text Rendering (Zero XSS):**  
+    Every terminal line, board issue, custom prompt, and boardroom turn renders as standard escaped React text nodes — **zero** `dangerouslySetInnerHTML` anywhere in the app.
+18. **Why `side: THREE.BackSide` on the Sky Dome:**  
+    Because the camera sits *inside* a 140-meter sphere, default front-face culling would hide the sky completely. `BackSide` renders the interior surface of the sphere smoothly behind every skyscraper.
+19. **Immutable Shallow-Cloned Snapshots (`getSnapshot()`):**  
+    `CorporateSimulationEngine.getSnapshot()` returns fresh shallow copies of agent maps, metrics, log arrays, and board issues so React components can never accidentally mutate internal simulation state.
+20. **Compact Mobile Zone Strip (`lg:hidden`):**  
+    On laptops/tablets narrower than `1024px`, the center desktop zone switcher hides to protect top-bar spacing and seamlessly relocates to a scrollable pill bar anchored cleanly at the bottom.
 
-| Model | Input ($ / 1M tok) | Output ($ / 1M tok) | Cached ($ / 1M tok) |
-| :--- | :---: | :---: | :---: |
-| `gemini-2.5-pro` | `$1.25` | `$10.00` | `$0.31` |
-| `gemini-2.5-flash` | `$0.30` | `$2.50` | `$0.075` |
-| `claude-sonnet-4` | `$3.00` | `$15.00` | `$0.30` |
-| `claude-haiku-4` | `$0.80` | `$4.00` | `$0.08` |
-| `gpt-4.1-mini` | `$0.40` | `$1.60` | `$0.10` |
+---
+
+## ⚙️ Multi-Agent State Machine, Pricing Math & BYOK Gemini Mode
+
+### Token & Prompt-Cache Pricing Formula
+Every mission phase records realistic `promptTokens`, `completionTokens`, and `cachedTokens`. Cost is computed deterministically via `calculateCostUsd()` in `src/simulation/roster.ts`:
+
+$$
+\text{costUsd} = \frac{(\text{prompt} \times R_{\text{in}}) + (\text{completion} \times R_{\text{out}}) + (\text{cached} \times R_{\text{cache}})}{1,000,000}
+$$
+
+| Model | Input ($ / 1M) | Output ($ / 1M) | Cached ($ / 1M) | Used By |
+| :--- | :---: | :---: | :---: | :--- |
+| `gemini-2.5-pro` | `$1.25` | `$10.00` | `$0.31` | Atlas |
+| `gemini-2.5-flash` | `$0.30` | `$2.50` | `$0.075` | Nova, Muse |
+| `claude-sonnet-4` | `$3.00` | `$15.00` | `$0.30` | Cipher |
+| `claude-haiku-4` | `$0.80` | `$4.00` | `$0.08` | Relay |
+| `gpt-4.1-mini` | `$0.40` | `$1.60` | `$0.10` | Sentinel |
 
 ### How Optional Live Gemini (BYOK) Works
-1. Open **Settings (⚙️)** and paste your Google Gemini API key (e.g., from Google AI Studio).
-2. The key is saved **only** inside your browser's `window.localStorage` under `theagent_corporate_gemini_key`. It is **never** sent to any project backend.
-3. Open **Launch Mission**, switch the toggle from **Instant Sim** to **Live Gemini (BYOK)**, and enter any engineering goal.
-4. The browser sends a single `POST` request directly to Google's official endpoint with `responseMimeType: "application/json"`, validates the returned 5–6 step plan against `AGENT_ORDER` and allowed log levels, wires handoff beams, and plays the mission live inside the 3D headquarters!
+1. Open **Settings (⚙️)** and paste a Google Gemini API key (e.g., from Google AI Studio).
+2. The key stays strictly inside your browser's `window.localStorage` (`theagent_corporate_gemini_key`).
+3. Click **Launch Mission**, switch the toggle to **Live Gemini (BYOK)**, and enter any objective.
+4. Your browser sends a direct HTTPS `POST` request to `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent` requesting structured JSON (`responseMimeType: "application/json"`).
+5. Client-side validation sanitizes agent IDs against `AGENT_ORDER`, filters log levels against an explicit allowlist, wires handoff beams between consecutive steps, and executes the plan live inside the 3D headquarters.
 
 ---
 
 ## 📚 Complete Glossary of Technical Terms
 
-Every technical term, acronym, and graphics concept used in this project — explained in plain English.
+Plain-English definitions of every graphics, shader, AI, security, and web engineering term used throughout this repository.
 
-### 3D Graphics & Rendering Terms
-- **WebGL / WebGL2:** A JavaScript browser API that lets web pages talk directly to your computer's GPU (graphics card) to render real-time interactive 3D graphics without installing plugins.
-- **Three.js:** The most widely used open-source JavaScript library built on top of WebGL. It abstracts low-level GPU math into readable objects like `Scene`, `Camera`, `Mesh`, `Light`, and `Material`.
-- **PBR (Physically Based Rendering):** A rendering approach that models how light physically bounces off real-world materials using measurable properties like roughness and metalness, rather than guessing fake highlights.
-- **Albedo / Diffuse Map (`map`):** The base color texture of a surface *without* baked shadows or reflections (for example, the brown-and-tan wood pattern of walnut planks).
-- **Roughness Map (`roughnessMap`):** A grayscale texture telling the GPU how glossy or matte each pixel is. Dark pixels (`0`) reflect sharply like polished marble; bright pixels (`1`) scatter light like raw fabric or grout lines.
-- **Bump Map (`bumpMap`):** A grayscale height texture that perturbs surface normals during lighting calculations, creating the illusion of grooves, tile seams, and wood grain without adding extra triangles.
-- **Metalness (`metalness`):** A value from `0` (dielectric materials like wood, stone, plastic) to `1` (conductors like brass, steel, aluminum) that controls how strongly a surface tints reflections with its own color.
-- **IBL (Image-Based Lighting):** Lighting a 3D scene using a panoramic environment image instead of only point lights. That is why the aluminum laptops, brass trim, and glass walls show soft realistic studio reflections.
-- **PMREM (`PMREMGenerator`):** *Prefiltered Mipmapped Radiance Environment Map* — a Three.js utility that blurs a 3D environment scene into multiple roughness mip levels so shiny metals reflect sharply while matte materials reflect softly.
-- **`RoomEnvironment`:** A built-in virtual studio room in Three.js used to generate crisp IBL reflections without downloading an external `.hdr` file.
-- **GLSL (OpenGL Shading Language):** A C-like programming language that runs *directly on the GPU* for every vertex (`vertexShader`) or pixel (`fragmentShader`). Used here to paint the dynamic sky dome, solar halo, and twinkling stars.
-- **HDR (High Dynamic Range):** Rendering colors with values brighter than `1.0` internally (e.g., `2.2` for a glowing LED strip) so light energy behaves realistically before final display conversion.
-- **Tone Mapping (`ACESFilmicToneMapping`):** The mathematical curve (modeled after the Academy Color Encoding System used in cinema) that gracefully compresses bright HDR values down to your monitor's `0..1` range without harsh clipping.
-- **sRGB Color Space (`SRGBColorSpace`):** The standard gamma-encoded color space used by consumer monitors. Lighting math happens in *linear* space; final pixels are converted to sRGB at output so colors look true to life.
-- **Post-Processing (`EffectComposer`):** Running fullscreen GPU filter passes *after* the 3D scene is drawn, similar to layering color grading in a video editor.
-- **Selective Bloom (`UnrealBloomPass`):** A soft optical glow around ultra-bright regions. By setting `threshold: 0.92`, **only** emissive LEDs, the Holo-Core, beams, and night windows bloom while walls stay crisp.
-- **`CanvasTexture`:** A Three.js texture backed by an invisible HTML5 2D `<canvas>`. Whenever JavaScript draws new text or shapes on the canvas and sets `needsUpdate = true`, the 3D screen updates live.
-- **Draw Call:** A single command sent from the CPU to the GPU saying *"draw this batch of triangles with this material."* Fewer draw calls mean dramatically higher frame rates.
-- **`InstancedMesh`:** A GPU optimization that draws dozens or thousands of copies of the same geometry (like 68 skyscrapers or 17 ceiling baffles) with different positions/scales in **one single draw call**.
-- **PCF Soft Shadows (`PCFSoftShadowMap`):** *Percentage-Closer Filtering* — samples multiple neighboring pixels inside a shadow map to soften jagged pixelated shadow edges into natural architectural penumbras.
-- **Shadow Acne / Shadow Bias:** Tiny floating-point rounding errors that cause striped self-shadowing artifacts. `shadow.bias` and `shadow.normalBias` shift depth comparisons slightly to eliminate them.
-- **Anisotropic Filtering (`anisotropy = 8`):** Keeps textures (like floor tiles viewed at shallow angles) sharp and crisp into the distance instead of turning blurry.
-- **Quadratic Bezier Curve (`QuadraticBezierCurve3`):** A smooth mathematical 3D curve defined by three points (`start`, `control/midpoint`, `end`). Used to arch glowing data beams gracefully above the office desks.
-- **Raycasting (`Raycaster`):** Shooting an invisible mathematical ray from the camera through your mouse cursor into the 3D world to detect which agent workstation you clicked or hovered.
-- **DPR (Device Pixel Ratio):** The ratio between physical screen pixels and CSS pixels (e.g., `2.0` on Retina displays). Clamping DPR keeps GPU load predictable on ultra-high-resolution screens.
-- **`webglcontextlost`:** A browser event fired when the OS or GPU driver resets WebGL (e.g., due to memory pressure or sleep/wake). Handled gracefully by switching to the 2D Command View.
+### A. 3D Graphics, Lighting & Math
+| Term | Plain-English Definition |
+| :--- | :--- |
+| **WebGL / WebGL2** | A browser JavaScript API that talks directly to your GPU (graphics card) to draw hardware-accelerated 3D scenes with no plugins. |
+| **Three.js** | The open-source JavaScript library wrapping low-level WebGL buffers and math into readable abstractions (`Scene`, `Mesh`, `Light`, `Camera`). |
+| **PBR (Physically Based Rendering)** | A shading model grounded in real-world light physics (energy conservation, roughness, metalness) so brass, oak, marble, and glass react believably under any light. |
+| **Albedo / Diffuse Map (`map`)** | Base color image of a material with *no* shadows baked in (e.g., warm walnut plank coloring). |
+| **Roughness Map (`roughnessMap`)** | Grayscale texture telling the GPU how smooth (`0` = sharp mirror reflection) or rough (`1` = soft scattered matte) each pixel is. |
+| **Bump Map (`bumpMap`)** | Grayscale height map that subtly bends surface lighting normals to fake plank seams, grout lines, and texture grain without adding extra triangles. |
+| **Alpha Map (`alphaMap`)** | Grayscale transparency mask where black = invisible and white = opaque (used for the soft vertical approval spotlight cone). |
+| **Metalness (`metalness`)** | Controls whether a surface behaves like a non-metal (`0`: wood, stone, fabric) or bare conductor (`1`: aluminum, brass, steel) that tints reflections. |
+| **IBL (Image-Based Lighting)** | Lighting objects with a 360° surrounding environment image so metals and glass reflect realistic studio softboxes rather than looking flat. |
+| **PMREM** | *Prefiltered Mipmapped Radiance Environment Map* — pre-blurs an environment map into mip levels so glossy surfaces reflect sharply while rough surfaces reflect softly. |
+| **HDR (High Dynamic Range)** | Computing light intensities brighter than `1.0` internally (e.g., `2.2` on LED strips) before final screen compression. |
+| **Tone Mapping (`ACESFilmicToneMapping`)** | Cinema-grade mathematical curve that rolls bright HDR highlights smoothly into your monitor's `0..1` range without ugly white clipping. |
+| **sRGB Color Space** | Standard gamma-encoded color format for computer displays. Lighting math runs in *linear* space and converts to sRGB at output. |
+| **GLSL** | *OpenGL Shading Language* — tiny C-like programs running in parallel on every vertex or pixel directly on the GPU. |
+| **Uniform** | A read-only constant passed from JavaScript into a GLSL shader each frame (e.g., `uTime`, `uHorizon`, `uSunDir`). |
+| **Post-Processing / `EffectComposer`** | Fullscreen filter passes applied *after* the 3D scene renders (similar to color grading in film). |
+| **Selective Bloom (`UnrealBloomPass`)** | Optical glow applied *only* to pixels brighter than `threshold: 1.15` so LEDs and neon edges glow subtly without sunlit glare or blurry walls. |
+| **PCF Soft Shadows** | *Percentage-Closer Filtering* — averages neighboring shadow-map pixels to soften jagged edges into realistic architectural shadows. |
+| **Z-Buffer / Depth Buffer** | Hidden screen-sized buffer storing each pixel's distance from the camera so closer objects naturally hide farther ones. |
+| **Draw Call** | One CPU-to-GPU command instructing the card to render a mesh batch. Minimizing draw calls boosts frame rate dramatically. |
+| **`InstancedMesh`** | Renders dozens or hundreds of copies of one geometry (68 skyscrapers, 17 ceiling baffles) in **one single draw call**. |
+| **`CanvasTexture`** | A Three.js texture backed by an invisible HTML5 2D `<canvas>` that dynamically updates 3D screens when redrawn. |
+| **Quadratic Bezier Curve** | A smooth mathematical arc shaped by `start`, `control`, and `end` points — used for floating data beams between desks. |
+| **Raycasting (`Raycaster`)** | Firing an invisible ray from the camera through the cursor into 3D space to detect clicked/hovered agents. |
+| **DPR (Device Pixel Ratio)** | Physical screen pixels per CSS pixel (e.g., `2.0` on Retina displays). Clamped to avoid wasting 4× GPU fill-rate on 4K laptops. |
+| **Lerp (`Linear Interpolation`)** | Smoothly blending value `A` toward target `B` by a fraction `t` each frame for fluid camera motion. |
+| **`webglcontextlost`** | Browser event triggered when the GPU driver resets WebGL; caught cleanly to fall back to the 2D Executive Command View. |
 
-### AI & Multi-Agent Orchestration Terms
-- **Multi-Agent System (MAS):** An AI architecture where multiple specialized agents (architect, coder, auditor, PM, release engineer) collaborate and exchange structured outputs rather than relying on one monolithic prompt.
-- **Orchestrator / State Machine:** The controller that defines valid states (`idle`, `working`, `waiting_approval`, `collaborating`, `done`) and deterministic rules for transitioning between them.
-- **HITL (Human-in-the-Loop):** A safety pattern that automatically pauses autonomous execution at high-risk steps (like production deploys or policy changes) until a human explicitly approves or rejects.
-- **BYOK (Bring Your Own Key):** An architectural privacy model where users supply their own API key directly in their browser rather than sharing or routing through a central server.
-- **Token / Tokenization:** The small chunks of text (roughly ¾ of an English word on average) that LLMs read, generate, and bill against.
-- **Prompt Caching (`cachedTokens`):** Reusing previously processed context prefixes (system prompts, repo context) at a steep discount (often 75–90% cheaper than fresh input tokens).
-- **Latency (`avgLatencyMs`):** The time in milliseconds between sending a prompt/tool call and receiving a response.
-- **MCP (Model Context Protocol):** An open standard allowing AI agents to securely discover and call external tools, APIs, and workspace services through structured schemas.
-- **Prompt Injection / Tool Poisoning:** An attack where malicious hidden instructions inside external data or tool descriptions trick an LLM into performing unintended actions.
-- **PTY (Pseudo-Terminal):** An OS-level virtual terminal pair used by tools like `agent-office` to attach interactive CLI processes to web sockets.
-- **Git Worktree:** A Git feature that lets you check out multiple branches from the same repository into separate directories simultaneously so parallel agents don't overwrite each other's files.
-- **ADR (Architecture Decision Record):** A short structured Markdown document capturing an important engineering decision, its context, and its trade-offs.
-- **PRD (Product Requirements Document):** A specification defining *what* to build, *who* it is for, success metrics, and acceptance criteria.
+### B. AI & Multi-Agent Engineering Terms
+| Term | Plain-English Definition |
+| :--- | :--- |
+| **Multi-Agent System (MAS)** | Splitting complex work across specialized AI personas (architect, coder, auditor, PM, DevOps, docs) instead of one overloaded prompt. |
+| **State Machine** | Explicit map of allowed states (`idle`, `working`, `waiting_approval`, `done`, etc.) and deterministic transition rules. |
+| **HITL (Human-in-the-Loop)** | Safety gate that halts autonomous execution at high-risk actions until a human explicitly approves or requests revisions. |
+| **BYOK (Bring Your Own Key)** | Privacy model where users supply their own API key directly in their browser with zero server-side key storage. |
+| **Token** | Sub-word chunk (~¾ of an English word on average) that LLMs read, generate, and price against. |
+| **Prompt Caching** | Reusing repeated context prefixes (system prompt, repository overview) at steep API discounts (~75–90% cheaper). |
+| **Latency** | Delay in milliseconds between sending a request/tool call and receiving a response. |
+| **MCP (Model Context Protocol)** | Open standard connecting AI agents to external tools, databases, and developer workflows via structured schemas. |
+| **Prompt Injection / Tool Poisoning** | Attack hiding malicious directives inside untrusted data or external tool metadata to hijack an LLM's behavior. |
+| **PTY (Pseudo-Terminal)** | OS virtual terminal stream used by CLI-backed apps (like `agent-office`) to expose interactive shells over WebSockets. |
+| **Git Worktree** | Checks out multiple branches of one git repo into separate folders simultaneously so parallel agents never overwrite each other. |
+| **ADR / PRD** | *Architecture Decision Record* (why a technical choice was made) and *Product Requirements Document* (what to build and why). |
 
-### Web Engineering & DevOps Terms
-- **SPA (Single-Page Application):** A web app that loads one `index.html` and dynamically swaps views via JavaScript without full browser page reloads.
-- **ESM (ECMAScript Modules):** Standard modern JavaScript module syntax (`import` / `export`) supported natively by browsers and Node.js.
-- **HMR (Hot Module Replacement):** A dev-server feature that swaps edited code in your running browser instantly without losing app state.
-- **Tree-Shaking:** Automatically stripping unused exported functions and icons from the final production bundle to shrink download sizes.
-- **Manual Chunks / Code Splitting:** Separating large slow-changing libraries (`three`, `react`) from fast-changing app code so browsers cache them independently.
-- **Gzip / Brotli:** Lossless compression algorithms used by CDNs to shrink JavaScript and CSS downloads by ~65–75% over the wire.
-- **CDN (Content Delivery Network):** A globally distributed fleet of edge servers (like Vercel's Edge Network) that serves static files from a city close to the user for low latency.
-- **`Cache-Control: immutable`:** An HTTP header telling browsers that a content-hashed asset file will *never* change, allowing instant local disk cache hits on repeat visits.
-- **Observer / Pub-Sub Pattern:** A design pattern where a central store emits snapshots to subscribed listeners without tightly coupling modules together.
-- **Glassmorphism:** A sleek translucent UI style pairing semi-transparent dark backgrounds with Gaussian blur (`backdrop-filter`) and hairline light borders.
-- **Web Audio Synthesis:** Generating crisp UI tones directly from mathematical waveforms (`sine`, `triangle`) using the browser's `AudioContext` rather than downloading audio files.
-- **WCAG AA / Reduced Motion:** Accessibility standards ensuring readable color contrast and respecting OS settings that minimize flashing/bouncing motion.
+### C. Web, Build, Security & DevOps Terms
+| Term | Plain-English Definition |
+| :--- | :--- |
+| **SPA (Single-Page Application)** | Web app serving one `index.html` and updating views dynamically via JavaScript without full page reloads. |
+| **ESM (ECMAScript Modules)** | Standard JavaScript `import` / `export` module syntax used natively by browsers and Node.js. |
+| **HMR (Hot Module Replacement)** | Instant live code swapping in the browser during development without losing app state. |
+| **Tree-Shaking** | Stripping unused imported code/icons during bundling so users download only what is actually executed. |
+| **Code Splitting / Manual Chunks** | Separating slow-changing vendor code (`three`, `react`) from fast-changing app code for long-term caching. |
+| **Rolldown** | High-speed Rust-based bundler powering Vite 8 production builds. |
+| **Gzip / Brotli** | Lossless HTTP compression shrinking text assets (JS/CSS/HTML) by ~65–75% over the network. |
+| **CDN (Content Delivery Network)** | Global network of edge servers (Vercel) serving files from a location geographically close to each visitor. |
+| **`Cache-Control: immutable`** | Header assuring browsers a content-hashed file will never change, enabling instant disk-cache reuse. |
+| **Pub-Sub / Observer Pattern** | Architecture where a store emits updates to subscribed listeners without tightly coupling modules together. |
+| **Glassmorphism** | Translucent dark-frosted UI combining `backdrop-filter: blur()`, subtle opacity, and hairline specular borders. |
+| **XSS (Cross-Site Scripting)** | Vulnerability where untrusted text injects executable `<script>` code — avoided here by never using `dangerouslySetInnerHTML`. |
+| **`localStorage`** | Browser-local key/value store scoped to the site's origin; never automatically transmitted to servers. |
+| **`StrictMode`** | React development wrapper that double-invokes certain effects to expose cleanup bugs and memory leaks early. |
+| **WCAG AA / Reduced Motion** | Accessibility standards governing readable contrast and respecting OS preferences to suppress distracting animations. |
 
 ---
 
 ## ⌨️ Keyboard Shortcuts & Controls
 
-| Shortcut / Action | Behavior |
+| Action / Shortcut | Result |
 | :--- | :--- |
 | **Mouse Drag** | Orbit smoothly around the 3D headquarters |
-| **Scroll Wheel** | Zoom in/out smoothly |
-| **Click Any Agent / Desk** | Fly camera to that desk and open live terminal + approval inspector |
-| **`W` `A` `S` `D` / Arrow Keys** | Free-roam walkthrough across the office floor |
-| **`Shift` + Move** | Sprint faster in walkthrough mode |
+| **Scroll Wheel** | Zoom smoothly in or out |
+| **Click Any Agent / Desk** | Fly camera to that desk and open live terminal + HITL approval drawer |
+| **`W` `A` `S` `D` / Arrow Keys** | First-person walkthrough movement inside floor bounds |
+| **`Shift` + Move** | Sprint faster while walking |
 | **`Ctrl+K` / `⌘+K`** | Open instant fuzzy Command Palette |
 | **`N`** | Jump directly to the next agent waiting on Human-in-the-Loop approval |
 | **`B`** | Toggle Sprint Kanban & Pull Request Board |
 | **`M`** | Open Executive Boardroom & meeting protocols |
-| **`Esc`** | Close active modal, palette, or side drawer |
+| **`Esc`** | Close active modal, palette, or right-side drawer |
 
 ---
 
 ## 💻 Local Development, Testing & Deployment
 
 ### Prerequisites
-- **Node.js 20+** (tested on Node 24)
-- **npm 10+**
+- **Node.js `20+`** (verified on `24.21.0`)
+- **npm `10+`**
 
-### 1. Clone & Install
+### Setup & Commands
 ```bash
+# 1. Clone the repository
 git clone https://github.com/Gunjannnn30/TheAgent-corporate.git
 cd TheAgent-corporate
+
+# 2. Install exact dependencies
 npm install
-```
 
-### 2. Run Development Server
-```bash
+# 3. Start local dev server (http://localhost:5173)
 npm run dev
-```
-Open `http://localhost:5173` in your browser.
 
-### 3. Typecheck & Run Unit Tests
-```bash
+# 4. Run strict TypeScript check (no JS emitted)
 npm run typecheck
-npm test
-```
 
-### 4. Production Build & Local Preview
-```bash
+# 5. Run Vitest unit test suite
+npm test
+
+# 6. Build production bundle (typechecks first, then Vite/Rolldown)
 npm run build
+
+# 7. Preview production build locally
 npm run preview
 ```
 
-### 5. Deploy to Vercel
+### Deploy to Vercel
 ```bash
 npm i -g vercel
 vercel login
 vercel --prod
 ```
-The included [`vercel.json`](vercel.json) automatically handles SPA routing rewrites, security headers, and immutable `/assets/` CDN caching.
+The included [`vercel.json`](vercel.json) automatically sets SPA rewrites, security headers, and immutable `/assets/` CDN caching.
 
 ---
 
@@ -496,153 +580,192 @@ The included [`vercel.json`](vercel.json) automatically handles SPA routing rewr
 
 ```text
 TheAgent-corporate/
+├── docs/
+│   └── screenshots/            # 8 live 1440×900 production screenshots embedded in README
 ├── index.html                  # Root HTML document, metadata, SVG favicon & Google Fonts
-├── vite.config.ts              # Vite 8 + React + Tailwind v4 + Rolldown code splitting
+├── vite.config.ts              # Vite 8 + React + Tailwind v4 + Rolldown codeSplitting groups
 ├── tsconfig.json               # Strict TypeScript compiler configuration
-├── vercel.json                 # SPA rewrites, security & immutable cache headers
+├── vercel.json                 # SPA rewrites, security headers & immutable cache rules
+├── package.json                # Dependencies, scripts & MIT metadata
 ├── LICENSE                     # MIT License
+├── README.md                   # Complete architecture guide, stack deep dive, glossary & FAQ
 ├── src/
-│   ├── main.tsx                # Application entry point
+│   ├── main.tsx                # Application entry point (<StrictMode>)
 │   ├── App.tsx                 # Thin React bridge connecting simulation, 3D engine & HUD
 │   ├── index.css               # Tailwind v4 theme tokens & glassmorphism utilities
 │   ├── vite-env.d.ts           # Vite client & CSS module type declarations
 │   ├── audio/
 │   │   └── sound.ts            # Opt-in procedural Web Audio API synthesizer
 │   ├── data/
-│   │   └── initialBoard.ts     # Seeded realistic engineering issues & PR items
+│   │   └── initialBoard.ts     # Seeded engineering issues & PR records
 │   ├── scene/
 │   │   ├── engine.ts           # CorporateSceneEngine (WebGL, Bloom, IBL, Controls, Raycast)
 │   │   ├── materials.ts        # Procedural PBR CanvasTexture generator
-│   │   ├── sky.ts              # GLSL sky dome, 5 time-of-day rigs, instanced skyline
+│   │   ├── sky.ts              # GLSL sky dome, 5 lighting presets, instanced skyline
 │   │   ├── architecture.ts     # Floor slabs, inlays, curtain walls, vault, instanced baffles
 │   │   ├── holocore.ts         # Central glass atrium polyhedral core & particle halo
 │   │   ├── furniture.ts        # Boardroom table, giant displays, lounge & espresso bar
-│   │   ├── agents.ts           # 6 executive desks, articulated agent rigs & status halos
-│   │   ├── dataBeams.ts        # Animated curved Bezier energy pulses & traveling packets
-│   │   ├── plants.ts           # Procedural indoor fiddle-leaf fig planters
-│   │   └── screens.ts          # Dynamic 4 Hz CanvasTexture renderer for all 3D screens
+│   │   ├── agents.ts           # 6 executive desks, articulated rigs, halos & contact shadows
+│   │   ├── dataBeams.ts        # Animated Quadratic Bezier energy arcs & packets
+│   │   ├── plants.ts           # Shared-geometry fiddle-leaf figs with explicit disposal
+│   │   └── screens.ts          # Throttled 4 Hz CanvasTexture updater for all 3D screens
 │   ├── simulation/
-│   │   ├── types.ts            # Shared domain TypeScript interfaces
-│   │   ├── roster.ts           # 6 corporate agent blueprints & model pricing table
+│   │   ├── types.ts            # Shared TypeScript domain interfaces
+│   │   ├── roster.ts           # 6 agent blueprints & published token pricing table
 │   │   ├── scenarios.ts        # Curated missions, custom builder & boardroom scripts
-│   │   ├── engine.ts           # Decoupled deterministic multi-agent state machine
+│   │   ├── engine.ts           # Decoupled deterministic state machine & Pub-Sub store
 │   │   └── gemini.ts           # Optional browser-side BYOK Gemini 2.5 Flash client
 │   └── components/
-│       ├── TopBar.tsx          # Minimalist floating top HUD & camera zone switcher
-│       ├── AgentDrawer.tsx     # Inspector, live terminal stream, HITL gate & prompt input
+│       ├── TopBar.tsx          # Floating glass top bar + compact mobile zone strip
+│       ├── AgentDrawer.tsx     # Inspector, inner-scrolling terminal, HITL gate & prompt bar
 │       ├── BoardDrawer.tsx     # Interactive 4-column Kanban & PR board
 │       ├── BoardroomDrawer.tsx # Structured multi-agent meeting protocols
-│       ├── TelemetryDrawer.tsx # Live KPIs, SVG throughput sparkline & cost breakdown
+│       ├── TelemetryDrawer.tsx # KPIs, non-scaling SVG sparkline & cost breakdown
 │       ├── MissionModal.tsx    # Curated & custom mission launcher (Sim / BYOK Gemini)
 │       ├── CommandPalette.tsx  # Ctrl+K fuzzy navigation overlay
-│       ├── SettingsDrawer.tsx  # Lighting, quality presets, audio & BYOK API key
-│       └── LiteModeView.tsx    # Accessible 2D Command Center fallback view
+│       ├── SettingsDrawer.tsx  # Sky mood, render quality, audio & BYOK API key
+│       └── LiteModeView.tsx    # Accessible 2D Executive Command View fallback
 └── tests/
-    └── simulation.test.ts      # Vitest suite for state machine, HITL gates & pricing math
+    └── simulation.test.ts      # Vitest suite (state machine, HITL gates, pricing, boardroom)
 ```
 
 ---
 
 ## 🔒 Security & Privacy Model
 
-- **Zero Backend Storage:** There is no server database, tracking pixel, analytics script, or cookie banner.
-- **Strict BYOK Key Handling:** If you opt to enter a Google Gemini API key, it is saved strictly in your own browser's `localStorage` (`theagent_corporate_gemini_key`) and sent only to `https://generativelanguage.googleapis.com`. Clear it anytime in **Settings**.
-- **Safe Log Rendering:** Every terminal line, issue title, and boardroom turn renders as standard escaped React text nodes — **zero** `dangerouslySetInnerHTML`, preventing XSS injection inside simulated or AI-generated outputs.
-- **Security Headers:** `vercel.json` enforces `X-Content-Type-Options: nosniff` and `Referrer-Policy: strict-origin-when-cross-origin`.
-- **Important Note on BYOK Keys:** Never paste a sensitive production-billed key on a shared/public computer, because `localStorage` is readable by anyone with access to that browser profile. Use a scoped, quota-limited key from Google AI Studio for personal exploration.
+- **Zero Backend Storage:** There is no database, analytics script, tracking pixel, or session cookie.
+- **Browser-Only BYOK API Key:** If supplied, your Google Gemini API key lives exclusively in `window.localStorage` (`theagent_corporate_gemini_key`) and talks directly over HTTPS to `https://generativelanguage.googleapis.com`. Clear it anytime in **Settings**.
+- **Strict XSS Protection:** Zero `dangerouslySetInnerHTML` — every log line, prompt, issue title, and debate message is rendered safely as escaped React text nodes.
+- **Hardened HTTP Headers (`vercel.json`):** `X-Content-Type-Options: nosniff` and `Referrer-Policy: strict-origin-when-cross-origin`.
+- **Best Practice Reminder:** Do **not** paste a sensitive, uncapped billing key on a shared/public device, as `localStorage` is readable by anyone with access to that browser profile. Always use a scoped, quota-limited key.
 
 ---
 
 ## ❓ Frequently Asked Questions (FAQ)
 
 <details>
-<summary><strong>1. Do I need an API key to try TheAgent Corporate?</strong></summary>
-<p><strong>No.</strong> It launches directly into a rich, deterministic multi-agent simulation the moment the page loads. API keys are 100% optional and only needed if you explicitly toggle <em>Live Gemini (BYOK)</em> inside the Launch Mission modal.</p>
+<summary><strong>1. Do I need an API key or account to try TheAgent Corporate?</strong></summary>
+<p><strong>No.</strong> It launches directly into a live multi-agent simulation the moment the page opens. API keys are 100% optional and only used if you toggle <em>Live Gemini (BYOK)</em> inside Launch Mission.</p>
 </details>
 
 <details>
-<summary><strong>2. Is this connected to real local Claude Code / Codex terminals on my computer?</strong></summary>
-<p>No — by design, TheAgent Corporate is a <strong>browser-native web platform</strong> deployed globally on Vercel so anyone can explore multi-agent orchestration immediately without SSH tunnels or local Node PTY servers. If you want to drive real local CLI agents inside git worktrees on your own machine, check out <a href="https://github.com/dgexplores/agent-office"><code>dgexplores/agent-office</code></a>, which inspired this project's exploration.</p>
+<summary><strong>2. Is it actually executing real Claude Code / Codex CLI terminals on my laptop?</strong></summary>
+<p>No — by design, TheAgent Corporate is a <strong>browser-native visualization & orchestration platform</strong> hosted globally on Vercel so anyone can explore it immediately with zero setup. For driving real local CLI agents inside git worktrees over SSH, check out <a href="https://github.com/dgexplores/agent-office"><code>dgexplores/agent-office</code></a>.</p>
 </details>
 
 <details>
-<summary><strong>3. What happens when I enter my Gemini API key? Does the project owner see it?</strong></summary>
-<p><strong>Never.</strong> There is no backend server at all. Your key is stored purely in your browser's local storage and transmitted directly over HTTPS from your browser to Google's official Generative Language API endpoint.</p>
+<summary><strong>3. Where does my Gemini API key go if I enter one?</strong></summary>
+<p>It stays strictly inside your own browser's <code>localStorage</code> and is sent directly from your browser to Google's official Generative Language API. There is no intermediate backend server.</p>
 </details>
 
 <details>
-<summary><strong>4. Why does the scene use procedural textures instead of downloaded 3D models (<code>.glb</code>/<code>.gltf</code>)?</strong></summary>
-<p>External 3D models and 4K texture packs can easily balloon a web app to 20–80 MB, hurting load times and causing CORS or broken-asset headaches. Procedural CanvasTextures generate crisp veined marble, herringbone walnut, wood grain, boucle fabric, and live skyscraper grids in a few milliseconds with <strong>zero network requests</strong>.</p>
+<summary><strong>4. Why does the 3D scene use procedural textures instead of downloaded <code>.glb</code> models?</strong></summary>
+<p>External <code>.glb</code> models and 4K texture packs can push downloads to 20–80 MB, slowing startup and risking CORS or broken assets. Procedural HTML5 canvas maps generate oak, travertine, glass facades, and live screens in milliseconds with <strong>zero network requests</strong>.</p>
 </details>
 
 <details>
-<summary><strong>5. Why is the app built with raw Three.js instead of React Three Fiber?</strong></summary>
-<p>Raw Three.js keeps our rendering loop, post-processing composer, raycasting, and explicit GPU resource disposal 100% decoupled from React's virtual DOM reconciliation. It also avoids version lock-in with React 19 peer dependencies and gives surgical control over <code>EffectComposer</code> and <code>PMREMGenerator</code>.</p>
+<summary><strong>5. Why raw Three.js instead of React Three Fiber (R3F)?</strong></summary>
+<p>Raw Three.js keeps our render loop, post-processing composer, shadow bias, raycasting, and explicit GPU <code>.dispose()</code> cleanup 100% decoupled from React reconciliation — and avoids peer-dependency friction with React 19.3.1 and TypeScript 7.1.2.</p>
 </details>
 
 <details>
-<summary><strong>6. My laptop fan spins up or frames feel choppy. What should I do?</strong></summary>
-<p>Open <strong>Settings (⚙️) → Render Quality</strong> and select <strong>Balanced</strong>. This clamps DPR to <code>1.0</code>, disables shadow-map updates and bloom post-processing, and dramatically reduces GPU power draw. On mobile or very old hardware, click the grid icon in the top bar to switch to the crisp <strong>2D Executive Command View</strong>.</p>
+<summary><strong>6. Why are the screenshots captured cleanly without overlapping UI?</strong></summary>
+<p>Every drawer hides the bottom-right live event ticker automatically when open, the outer <code>AgentDrawer</code> stays anchored to <code>scrollTop = 0</code> so HITL gates never clip, and the inner terminal pane scrolls independently.</p>
 </details>
 
 <details>
-<summary><strong>7. Why is Web Audio muted by default?</strong></summary>
-<p>Good web etiquette (and modern browser autoplay policies). Audio stays muted until you explicitly turn on <em>Procedural Web Audio</em> in Settings. All chimes are synthesized mathematically via Web Audio API oscillators — zero audio files are downloaded.</p>
+<summary><strong>7. Why is the audio muted by default?</strong></summary>
+<p>Good UX etiquette and modern browser autoplay policies. Enable <em>Procedural Web Audio</em> anytime inside <strong>Settings (⚙️)</strong>. All chimes are synthesized mathematically — zero audio files are downloaded.</p>
 </details>
 
 <details>
-<summary><strong>8. What happens if WebGL crashes or is disabled in my browser?</strong></summary>
-<p>The engine listens for the <code>webglcontextlost</code> event and gracefully switches to the <strong>2D Executive Command View</strong> so you can still inspect agents, terminals, boards, and telemetry without a white/blank error screen.</p>
+<summary><strong>8. My laptop fan spins up or frames drop on battery. How do I optimize it?</strong></summary>
+<p>Switch <strong>Settings (⚙️) → Render Quality</strong> to <strong>Balanced</strong> (clamps DPR to <code>1.0</code>, turns off shadow maps and bloom), or click the grid icon in the top bar for the ultra-light <strong>2D Executive Command View</strong>.</p>
 </details>
 
 <details>
-<summary><strong>9. Are the dollar costs shown in Telemetry real charges?</strong></summary>
-<p>In Simulation mode, the dollar amounts are <strong>realistic modeled estimates</strong> calculated from published per-1M-token pricing tables (including prompt-cache discounts) to illustrate multi-agent economics. In BYOK Gemini mode, Google bills only the single planning API call directly to your Google AI Studio account.</p>
+<summary><strong>9. What happens if WebGL crashes or is disabled?</strong></summary>
+<p>The engine intercepts the <code>webglcontextlost</code> browser event and automatically switches to the 2D Executive Command View so the entire app stays functional with no blank screen.</p>
 </details>
 
 <details>
-<summary><strong>10. How do I customize the agents, desks, or lighting presets?</strong></summary>
-<p>Agent roles, model IDs, colors, desk coordinates, and pricing live cleanly in <code>src/simulation/roster.ts</code>. Lighting moods (zenith, horizon, sun vector, fog, exposure, window glow) live in <code>SKY_THEMES</code> inside <code>src/scene/sky.ts</code>. Edit them and hot-reload instantly with <code>npm run dev</code>.</p>
+<summary><strong>10. Are the dollar costs shown in Telemetry real charges?</strong></summary>
+<p>In Simulation mode, costs are realistic <strong>modeled estimates</strong> based on published per-1M-token rates (including prompt-cache discounts) to teach multi-agent economics. In BYOK Gemini mode, Google bills only the single planning request directly to your AI Studio account.</p>
 </details>
 
 <details>
-<summary><strong>11. Why does the South Wall Kanban screen update slightly after clicking in the Kanban modal?</strong></summary>
-<p>By design, <code>DynamicScreenManager</code> throttles <code>CanvasTexture</code> GPU uploads to roughly <strong>4 Hz (every 250 ms)</strong>. You never notice a visual lag, yet it eliminates ~93% of redundant CPU-to-GPU texture uploads compared to redrawing every animation frame.</p>
+<summary><strong>11. Why does the Kanban wall inside the 3D scene update ~250 ms after clicking the modal?</strong></summary>
+<p><code>DynamicScreenManager</code> intentionally throttles <code>CanvasTexture</code> GPU uploads to ~4 Hz (every 250 ms). It looks instantaneous to humans while cutting redundant CPU-to-GPU upload bandwidth by roughly 93%.</p>
 </details>
 
 <details>
-<summary><strong>12. Can I use this project as a starter template for my own AI dashboard or portfolio?</strong></summary>
-<p><strong>Yes!</strong> It is released under the permissive <strong>MIT License</strong>. Fork it, customize the architecture, plug in your own real backend or WebSocket stream, and ship it.</p>
+<summary><strong>12. How does the camera avoid clipping outside the glass walls in Walkthrough mode?</strong></summary>
+<p><code>updateWalkMovement()</code> translates both camera and orbit target along the horizontal plane and clamps positions cleanly inside <code>x ∈ [-12.8, 12.8]</code> and <code>z ∈ [-8.8, 9.0]</code>.</p>
 </details>
 
 <details>
-<summary><strong>13. How does the First-Person Walkthrough stay inside the office walls?</strong></summary>
-<p>When you move with <code>WASD</code> / Arrow keys, <code>CorporateSceneEngine.updateWalkMovement()</code> translates both camera and orbit target along the horizontal camera plane and clamps world coordinates safely inside <code>x ∈ [-12.8, 12.8]</code> and <code>z ∈ [-8.8, 9.0]</code>.</p>
+<summary><strong>13. Why is the sky dome shader clamped with <code>pow(max(h, 0.0001), 0.52)</code>?</strong></summary>
+<p>GLSL ES leaves <code>pow(0.0, y)</code> undefined on several GPU drivers (ANGLE/DirectX/Metal). Clamping strictly above zero prevents rare black or <code>NaN</code> horizon stripes.</p>
 </details>
 
 <details>
-<summary><strong>14. Which browsers are supported?</strong></summary>
-<p>Any modern browser supporting WebGL2 and ES2022: Chrome 90+, Edge 90+, Firefox 90+, and Safari 15+. The 2D Executive Command View works in virtually every browser.</p>
+<summary><strong>14. Why does <code>engine.ts</code> clamp frame delta <code>dt</code> to <code>[0, 0.05]</code>?</strong></summary>
+<p>It prevents two subtle bugs at once: negative array indexing on the very first frame if <code>now &lt; lastTime</code>, and massive animation teleportation when returning to a tab after minutes in the background.</p>
 </details>
 
 <details>
-<summary><strong>15. Why split <code>three</code> into a separate Vite chunk?</strong></summary>
-<p><code>three</code> is ~151 kB gzipped while the application code is ~45 kB gzipped. Splitting them lets Vercel cache the 3D engine immutably in your browser so future UI updates load near-instantaneously.</p>
+<summary><strong>15. Why does <code>vite.config.ts</code> use <code>codeSplitting.groups</code> instead of <code>manualChunks</code>?</strong></summary>
+<p>Vite 8 uses the Rust-powered Rolldown bundler, which deprecated the legacy object form of <code>manualChunks</code> in favor of <code>output.codeSplitting.groups</code>.</p>
+</details>
+
+<details>
+<summary><strong>16. What does "Selective Bloom" mean compared to normal Bloom?</strong></summary>
+<p>Normal bloom makes everything blurry and hazy. By setting <code>UnrealBloomPass</code> <code>threshold: 1.15</code>, only HDR emissive objects (glowing LED strips, the Holo-Core, data beams, night skyscraper windows) receive a soft halo while desks, sunlit monitors, walls, and text stay razor sharp.</p>
+</details>
+
+<details>
+<summary><strong>17. What happens when I press "Request Changes" at a HITL Approval Gate?</strong></summary>
+<p>The agent records your optional reviewer note in its Live Session Terminal, shifts back to <code>thinking</code> / <code>revising.plan()</code>, clears the duplicate approval flag for that step, and finishes the revised phase before advancing.</p>
+</details>
+
+<details>
+<summary><strong>18. How do I customize agent names, models, colors, or desk positions?</strong></summary>
+<p>Edit <code>AGENT_BLUEPRINTS</code> and <code>MODEL_PRICING_PER_1M</code> inside <code>src/simulation/roster.ts</code>. Lighting presets live in <code>SKY_THEMES</code> inside <code>src/scene/sky.ts</code>.</p>
+</details>
+
+<details>
+<summary><strong>19. Does the app work on mobile phones and tablets?</strong></summary>
+<p>Yes! Below <code>1024px</code> width, a compact scrollable camera-zone strip sits cleanly at the bottom. You can also tap the grid icon to enter the responsive 2D Executive Command View.</p>
+</details>
+
+<details>
+<summary><strong>20. Which browsers are supported?</strong></summary>
+<p>Any modern browser supporting WebGL2 and ES2022: Chrome 90+, Edge 90+, Firefox 90+, and Safari 15+. The 2D view works in virtually all browsers.</p>
+</details>
+
+<details>
+<summary><strong>21. Are there any automated tests?</strong></summary>
+<p>Yes — run <code>npm test</code> to execute the Vitest suite (<code>tests/simulation.test.ts</code>) verifying agent initialization, HITL approval pause/resume, token &amp; prompt-cache pricing arithmetic, Kanban issue creation/dispatch, and full boardroom debate scripts.</p>
+</details>
+
+<details>
+<summary><strong>22. Can I fork or use this for my own AI dashboard, portfolio, or demo?</strong></summary>
+<p><strong>Yes!</strong> It is published under the permissive <strong>MIT License</strong>. Fork it, swap the simulation layer for a live WebSocket or MCP stream, customize the architecture, and deploy your own version.</p>
 </details>
 
 ---
 
 ## 🗺 Roadmap
 
-- [ ] Optional **local WebSocket bridge** so developers can mirror live Claude Code / Codex / MCP events straight onto the 3D corporate desks
-- [ ] Exportable **Markdown / JSON Mission Replay** archives
-- [ ] Multi-floor **Executive Penthouse & Rooftop Terrace** elevator camera transition
-- [ ] Interactive **3D Raycast Clicking on the South Wall Kanban Screen** to open issues directly in-world
+- [ ] Optional **local WebSocket bridge** to mirror real Claude Code, Codex, and MCP events onto the 3D desks
+- [ ] Exportable **Markdown / JSON Mission Replay** transcripts
+- [ ] Multi-floor **Executive Penthouse & Rooftop Terrace** camera transition
+- [ ] Direct **3D raycast clicking on the South Wall Kanban screen**
 
 ---
 
 ## 📄 License
 
-This project is open source and available under the **[MIT License](LICENSE)** © 2026 [Gunjan Jain](https://github.com/Gunjannnn30).
+Open source under the **[MIT License](LICENSE)** © 2026 [Gunjan Jain](https://github.com/Gunjannnn30).
 
 *Inspiration credited to [`dgexplores/agent-office`](https://github.com/dgexplores/agent-office).*

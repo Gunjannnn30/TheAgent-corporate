@@ -149,12 +149,13 @@ export function createSkyAndSkyline(materials: ProceduralMaterialLibrary): SkySy
       void main() {
         vec3 dir = normalize(vWorldPos);
         float h = clamp(dir.y, -1.0, 1.0);
+        // Clamp pow() bases strictly positive to prevent undefined NaN pixels on strict ANGLE/Metal GPUs
         vec3 col = h >= 0.0
-          ? mix(uHorizon, uZenith, pow(h, 0.52))
-          : mix(uHorizon, uGround, pow(-h, 0.55));
+          ? mix(uHorizon, uZenith, pow(max(h, 0.0001), 0.52))
+          : mix(uHorizon, uGround, pow(max(-h, 0.0001), 0.55));
 
         // Soft solar / lunar halo
-        float sunAmt = max(dot(dir, normalize(uSunDir)), 0.0);
+        float sunAmt = max(dot(dir, normalize(uSunDir)), 0.0001);
         col += uSunColor * pow(sunAmt, 16.0) * 0.28;
         col += uSunColor * pow(sunAmt, 240.0) * 0.95;
 

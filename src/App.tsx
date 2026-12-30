@@ -288,8 +288,8 @@ export function App() {
         onToggleLiteMode={() => setLiteMode((v) => !v)}
       />
 
-      {/* Contextual Approval Alert Banner (non-intrusive top-center) */}
-      {waitingAgent && !selectedAgentId && (
+      {/* Contextual Approval Alert Banner (non-intrusive top-center, 3D mode only) */}
+      {waitingAgent && !selectedAgentId && !liteMode && (
         <div className="pointer-events-auto fixed top-16 left-1/2 z-20 -translate-x-1/2">
           <button
             onClick={handleJumpNeedsYou}
