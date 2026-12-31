@@ -258,7 +258,7 @@ export function TopBar({
       {!liteMode && (
         <nav
           aria-label="Rooms"
-          className="glass-pill pointer-events-auto fixed bottom-3 left-1/2 flex max-w-[94vw] -translate-x-1/2 items-center gap-0.5 overflow-x-auto rounded-full p-1 lg:hidden"
+          className="glass-pill pointer-events-auto fixed bottom-3 left-1/2 flex max-w-[94vw] -translate-x-1/2 items-center gap-0.5 overflow-x-auto rounded-full px-2 py-1 [mask-image:linear-gradient(to_right,transparent,black_10px,black_calc(100%-10px),transparent)] lg:hidden"
         >
           {ZONES.map((z) => {
             const active = activeZone === z.id;
