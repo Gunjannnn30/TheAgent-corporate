@@ -31,10 +31,10 @@ export function TelemetryDrawer({ open, snapshot, onClose }: TelemetryDrawerProp
           <Activity className="h-4 w-4 text-emerald-400" />
           <div>
             <h2 className="font-display text-base font-semibold text-white">
-              Live Telemetry & Cost
+              Costs and activity
             </h2>
             <p className="text-[11px] text-slate-400">
-              Token economics, throughput & model pricing across HQ
+              What the office has used, what it cost, and what got finished
             </p>
           </div>
         </div>
@@ -54,28 +54,28 @@ export function TelemetryDrawer({ open, snapshot, onClose }: TelemetryDrawerProp
             <p className="mt-2 font-mono text-sm font-semibold text-white">
               {(snapshot.totalTokens / 1000).toFixed(1)}k
             </p>
-            <p className="text-[10px] text-slate-400">Total Tokens</p>
+            <p className="text-[10px] text-slate-400">Tokens used</p>
           </div>
           <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
             <DollarSign className="h-3.5 w-3.5 text-emerald-400" />
             <p className="mt-2 font-mono text-sm font-semibold text-white">
               ${snapshot.totalCostUsd.toFixed(3)}
             </p>
-            <p className="text-[10px] text-slate-400">Est. Spend</p>
+            <p className="text-[10px] text-slate-400">Estimated cost</p>
           </div>
           <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
             <CheckCircle2 className="h-3.5 w-3.5 text-indigo-400" />
             <p className="mt-2 font-mono text-sm font-semibold text-white">
               {snapshot.totalTasksCompleted}
             </p>
-            <p className="text-[10px] text-slate-400">Tasks Shipped</p>
+            <p className="text-[10px] text-slate-400">Tasks finished</p>
           </div>
         </div>
 
         {/* Live Sparkline */}
         <div className="rounded-xl border border-white/10 bg-[#05080f] p-3.5">
           <div className="flex items-center justify-between text-[11px]">
-            <span className="font-medium text-slate-300">Throughput (tokens / sec)</span>
+            <span className="font-medium text-slate-300">Speed (tokens per second)</span>
             <span className="font-mono text-sky-300">
               {pts[pts.length - 1]?.tokensPerSec ?? 0} tok/s
             </span>
@@ -101,7 +101,7 @@ export function TelemetryDrawer({ open, snapshot, onClose }: TelemetryDrawerProp
 
         {/* Per-Agent Cost Breakdown */}
         <div className="space-y-2">
-          <h3 className="text-xs font-semibold text-slate-300">Agent Cost Breakdown</h3>
+          <h3 className="text-xs font-semibold text-slate-300">Cost by agent</h3>
           {AGENT_ORDER.map((id) => {
             const a = snapshot.agents[id];
             const total =
@@ -142,7 +142,7 @@ export function TelemetryDrawer({ open, snapshot, onClose }: TelemetryDrawerProp
 
         {/* Live Activity Feed */}
         <div className="space-y-1.5">
-          <h3 className="text-xs font-semibold text-slate-300">Event Bus Log</h3>
+          <h3 className="text-xs font-semibold text-slate-300">What happened, in order</h3>
           <div className="space-y-1 rounded-xl border border-white/10 bg-black/25 p-2.5">
             {snapshot.eventFeed.slice(0, 8).map((ev) => (
               <div key={ev.id} className="flex gap-2 text-[11px]">
