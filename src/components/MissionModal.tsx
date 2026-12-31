@@ -29,7 +29,7 @@ export function MissionModal({ open, onClose, onLaunch, onOpenSettings }: Missio
     if (useGemini) {
       const key = getSavedGeminiKey();
       if (!key) {
-        setError('Add your Google Gemini API key in Settings first, or switch to Instant Simulation.');
+        setError('Add your own Google Gemini key in Settings first, or use the simulated run.');
         return;
       }
       setLoading(true);
@@ -39,7 +39,7 @@ export function MissionModal({ open, onClose, onLaunch, onOpenSettings }: Missio
         setCustomPrompt('');
         onClose();
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Failed to generate mission via Gemini.');
+        setError(err instanceof Error ? err.message : 'Gemini could not plan this one. Try again.');
       } finally {
         setLoading(false);
       }
@@ -52,22 +52,24 @@ export function MissionModal({ open, onClose, onLaunch, onOpenSettings }: Missio
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-      <div className="glass-panel animate-fade-slide-in flex max-h-[86vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl">
-        <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
-          <div className="flex items-center gap-2.5">
-            <Sparkles className="h-5 w-5 text-sky-400" />
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 backdrop-blur-sm sm:p-4">
+      <div className="glass-panel animate-fade-slide-in flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl">
+        <div className="flex items-start justify-between gap-3 border-b border-white/10 px-5 py-4">
+          <div className="flex items-start gap-2.5">
+            <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-sky-400" />
             <div>
               <h2 className="font-display text-lg font-semibold text-white">
-                Launch Multi-Agent Mission
+                Start a job for the team
               </h2>
-              <p className="text-xs text-slate-400">
-                Watch all 6 corporate agents coordinate live with beam handoffs & approval gates
+              <p className="mt-0.5 text-xs leading-relaxed text-slate-400">
+                Pick an example, or describe your own. All six agents work on it together, and you
+                are asked before anything risky happens.
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
+            aria-label="Close"
             className="rounded-lg p-1.5 text-slate-400 hover:bg-white/10 hover:text-white"
           >
             <X className="h-4 w-4" />
@@ -75,13 +77,13 @@ export function MissionModal({ open, onClose, onLaunch, onOpenSettings }: Missio
         </div>
 
         <div className="hud-scroll space-y-5 overflow-y-auto p-5">
-          {/* Custom Mission Form */}
+          {/* Describe your own job */}
           <form
             onSubmit={handleCustomSubmit}
             className="rounded-xl border border-sky-400/25 bg-sky-500/[0.06] p-4"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <label className="text-xs font-semibold text-white">Custom Objective</label>
+              <label className="text-xs font-semibold text-white">Describe your own job</label>
               <div className="flex items-center gap-1 rounded-full bg-black/35 p-0.5 text-[10px]">
                 <button
                   type="button"
@@ -90,7 +92,7 @@ export function MissionModal({ open, onClose, onLaunch, onOpenSettings }: Missio
                     !useGemini ? 'bg-sky-500 text-slate-950' : 'text-slate-400 hover:text-white'
                   }`}
                 >
-                  Instant Sim
+                  Simulated
                 </button>
                 <button
                   type="button"
@@ -99,7 +101,7 @@ export function MissionModal({ open, onClose, onLaunch, onOpenSettings }: Missio
                     useGemini ? 'bg-indigo-500 text-white' : 'text-slate-400 hover:text-white'
                   }`}
                 >
-                  Live Gemini (BYOK)
+                  Real AI (your key)
                 </button>
               </div>
             </div>
@@ -108,13 +110,18 @@ export function MissionModal({ open, onClose, onLaunch, onOpenSettings }: Missio
               value={customPrompt}
               onChange={(e) => setCustomPrompt(e.target.value)}
               rows={2}
-              placeholder="e.g., Build a real-time anomaly detection pipeline with automated Slack alerts..."
+              placeholder="e.g. Add two-step login to the customer portal"
               className="mt-2.5 w-full rounded-lg border border-white/10 bg-black/40 p-2.5 text-xs text-white placeholder:text-slate-500 focus:border-sky-400/60 focus:outline-none"
             />
 
+            <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
+              Simulated runs use a fixed plan built into the page. Real AI sends your words to
+              Google Gemini with your own key.
+            </p>
+
             {useGemini && !hasKey && (
               <p className="mt-2 text-[11px] text-amber-300">
-                No API key saved yet.{' '}
+                No key saved yet.{' '}
                 <button
                   type="button"
                   onClick={() => {
@@ -123,7 +130,7 @@ export function MissionModal({ open, onClose, onLaunch, onOpenSettings }: Missio
                   }}
                   className="underline hover:text-amber-200"
                 >
-                  Configure BYOK Gemini Key
+                  Add a Gemini key in Settings
                 </button>
               </p>
             )}
@@ -138,22 +145,20 @@ export function MissionModal({ open, onClose, onLaunch, onOpenSettings }: Missio
               {loading ? (
                 <>
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                  Generating plan via Gemini...
+                  Asking Gemini to plan it...
                 </>
               ) : (
                 <>
                   <Zap className="h-3.5 w-3.5" />
-                  Dispatch Custom Mission
+                  Start this job
                 </>
               )}
             </button>
           </form>
 
-          {/* Curated Templates */}
+          {/* Example jobs */}
           <div>
-            <p className="mb-2.5 text-xs font-semibold text-slate-300">
-              Curated Blueprint Scenarios
-            </p>
+            <p className="mb-2.5 text-xs font-semibold text-slate-300">Example jobs</p>
             <div className="grid grid-cols-1 gap-2.5">
               {MISSION_TEMPLATES.map((tpl) => (
                 <button
@@ -166,7 +171,7 @@ export function MissionModal({ open, onClose, onLaunch, onOpenSettings }: Missio
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         <h3 className="text-sm font-semibold text-white group-hover:text-sky-200">
                           {tpl.title}
                         </h3>
@@ -181,11 +186,11 @@ export function MissionModal({ open, onClose, onLaunch, onOpenSettings }: Missio
                       Run
                     </span>
                   </div>
-                  <div className="mt-2.5 flex items-center gap-3 font-mono text-[10px] text-slate-500">
-                    <span>{tpl.estimatedSteps} coordinated phases</span>
+                  <div className="mt-2.5 flex flex-wrap items-center gap-3 font-mono text-[10px] text-slate-500">
+                    <span>{tpl.estimatedSteps} steps</span>
                     <span className="inline-flex items-center gap-1 text-amber-300/80">
                       <Shield className="h-3 w-3" />
-                      Includes HITL Gate
+                      Pauses for your approval
                     </span>
                   </div>
                 </button>
