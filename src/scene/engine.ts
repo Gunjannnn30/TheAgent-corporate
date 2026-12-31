@@ -38,10 +38,11 @@ export interface CameraPreset {
 
 export const CAMERA_PRESETS: Record<Exclude<CameraZoneId, 'walk'>, CameraPreset> = {
   overview: {
-    // Pulled back from the entrance so the whole floor reads at once: both desk wings,
-    // the holo-core and the meeting room, with the skyline behind them.
-    position: [0.6, 5.05, 10.6],
-    target: [0, 1.25, -1.9],
+    // Slightly raised and eased back from the original seat inside the glass wall, so the
+    // desk wings and the holo-core read together without the plinth filling the frame.
+    // Keep z inside the floor slab (20.4 m deep) or the camera ends up behind the facade.
+    position: [0.3, 4.6, 8.5],
+    target: [0, 1.3, -2.0],
   },
   engineering: {
     // Over-the-shoulder angle showcasing live ultrawide monitors + agents + atrium glow
