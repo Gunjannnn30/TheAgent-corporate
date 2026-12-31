@@ -27,26 +27,36 @@
 
 ---
 
+## What this is, in plain words
+
+A 3D office you can walk around in the browser. Six AI agents sit at six desks and run one job at a time: one agrees what to build, one designs it, one writes the code, one checks it, one writes the docs, one ships it. The work passes from desk to desk, and when a step is risky an agent stops and waits for a person to say yes.
+
+Nothing to install and no key needed to try it. Open the link, press **Start a job**, and watch. A short introduction explains the room the first time you arrive, and the **What is this?** button brings it back. If you want the agents to plan a real job with a real model, add your own Google Gemini key in Settings; otherwise everything runs as a simulation inside your browser.
+
+---
+
 ## 📖 Table of Contents
 
 1. [Overview & Agent Roster](#-overview--agent-roster)
-2. [Live Screenshots](#-live-screenshots)
-3. [Why I Made This Project](#-why-i-made-this-project)
-4. [Inspiration & Comparison with `dgexplores/agent-office`](#-inspiration--comparison-with-dgexploresagent-office)
-5. [Features & Interactive Zones](#-features--interactive-zones)
-6. [Architecture & Data Flow Diagrams](#-architecture--data-flow-diagrams)
-7. [Tech Stack — Exhaustive Deep Dive](#-tech-stack--exhaustive-deep-dive)
-8. [3D Graphics & Rendering Pipeline (Step by Step)](#-3d-graphics--rendering-pipeline-step-by-step)
-9. [Minor Engineering Details & Why They Matter](#-minor-engineering-details--why-they-matter)
-10. [Multi-Agent State Machine, Pricing Math & BYOK Gemini Mode](#-multi-agent-state-machine-pricing-math--byok-gemini-mode)
-11. [Complete Glossary of Technical Terms](#-complete-glossary-of-technical-terms)
-12. [Keyboard Shortcuts & Controls](#-keyboard-shortcuts--controls)
-13. [Local Development, Testing & Deployment](#-local-development-testing--deployment)
-14. [Project Structure](#-project-structure)
-15. [Security & Privacy Model](#-security--privacy-model)
-16. [Frequently Asked Questions (FAQ)](#-frequently-asked-questions-faq)
-17. [Roadmap](#-roadmap)
-18. [License](#-license)
+2. [What This Is, in Plain Words](#what-this-is-in-plain-words)
+3. [Live Screenshots](#-live-screenshots)
+4. [Why I Made This Project](#-why-i-made-this-project)
+5. [Inspiration & Comparison with `dgexplores/agent-office`](#-inspiration--comparison-with-dgexploresagent-office)
+6. [Features & Interactive Zones](#-features--interactive-zones)
+7. [Architecture & Data Flow Diagrams](#-architecture--data-flow-diagrams)
+8. [Tech Stack — Exhaustive Deep Dive](#-tech-stack--exhaustive-deep-dive)
+9. [3D Graphics & Rendering Pipeline (Step by Step)](#-3d-graphics--rendering-pipeline-step-by-step)
+10. [Minor Engineering Details & Why They Matter](#-minor-engineering-details--why-they-matter)
+11. [Multi-Agent State Machine, Pricing Math & BYOK Gemini Mode](#-multi-agent-state-machine-pricing-math--byok-gemini-mode)
+12. [Complete Glossary of Technical Terms](#-complete-glossary-of-technical-terms)
+13. [Keyboard Shortcuts & Controls](#-keyboard-shortcuts--controls)
+14. [Local Development, Testing & Deployment](#-local-development-testing--deployment)
+15. [Project Structure](#-project-structure)
+16. [Security & Privacy Model](#-security--privacy-model)
+17. [Frequently Asked Questions (FAQ)](#-frequently-asked-questions-faq)
+18. [Skills This Project Shows](#-skills-this-project-shows)
+19. [Roadmap](#-roadmap)
+20. [License](#-license)
 
 ---
 
@@ -139,24 +149,24 @@ This project was inspired by studying [`dgexplores/agent-office`](https://github
 
 ## 🎯 Features & Interactive Zones
 
-| Zone / Feature | Key / Trigger | What It Does |
+| What you see | Key / Button | What it does |
 | :--- | :---: | :--- |
-| **HQ Overview** | `HQ` | Wide interior framing overlooking the glowing Holo-Core, both engineering wings, glass boardroom, and panoramic city skyline |
-| **Engineering Bay** | `Bay` | Over-the-shoulder close-up showing dual live `CanvasTexture` monitors, desk lamps, aluminum laptops, and animated typing agents |
-| **Command Atrium** | `Core` | Centered on the stepped basalt-and-brass **Holo-Core** with rotating polyhedron, gyro rings, particle aura, and active energy arcs |
-| **Executive Boardroom** | `Boardroom` / `M` | Unobstructed interior shot of the walnut conference table, brass inlay, leather seating, and giant live mission/debate LED screen |
-| **Server Vault** | `Vault` | Glass-enclosed compute corridor housing four server racks with animated cyan/emerald fiber-optic LEDs |
-| **Executive Lounge** | `Lounge` | Boucle sofa, travertine-and-brass coffee table, walnut espresso bar, and procedural fiddle-leaf fig planters |
-| **Walkthrough Mode** | `Walk` / `WASD` | First-person exploration across the floorplate (`Shift` sprints); clamped cleanly inside architectural wall bounds |
-| **Mission Launcher** | `Launch Mission` | Run 3 curated multi-agent scenarios or any custom objective in **Instant Sim** or **Live Gemini (BYOK)** mode |
-| **HITL Approval Gate** | `N` | Jumps directly to any paused agent (amber halo + soft gradient spotlight cone) to **Approve & Ship** or **Request Changes** |
-| **Kanban & PR Board** | `B` | 4-column board synced live to the 8.6 m South Wall display inside the 3D scene; dispatch any issue directly to an agent |
-| **Telemetry & Cost** | Activity icon | KPI cards, live SVG throughput sparkline, per-agent input/output/cache token bars, and event bus history |
-| **Command Palette** | `Ctrl+K` / `⌘+K` | Fuzzy-search any agent, camera preset, lighting mood, or workflow drawer instantaneously |
-| **Time-of-Day Lighting** | Sun/Moon icon | Smoothly cycles **Dawn → Day → Golden → Dusk → Night** across sky shader, sun rig, fog, wood tint, pendants & skyscraper windows |
-| **Render Quality** | Settings (`⚙️`) | Switch between **Ultra** (`DPR ≤ 2.0`), **High** (`DPR ≤ 1.5`), and **Balanced** (`DPR 1.0`, no bloom/shadows) |
-| **Procedural Audio** | Settings (`⚙️`) | Opt-in synthesized Web Audio API chimes (muted by default; zero `.mp3`/`.wav` assets) |
-| **2D Command View** | Grid icon | Responsive accessible 2D dashboard for mobile, screen readers, low-GPU hardware, or WebGL context loss |
+| **Overview** | `Overview` | The whole floor at once: both desk wings, the Holo-Core, the meeting room and the skyline behind them |
+| **Desks** | `Desks` | Close-up of the engineering desks: live monitors, desk lamps, laptops and agents typing |
+| **Core** | `Core` | The Holo-Core in the middle of the office, with its rotating shape, rings, particles and energy arcs |
+| **Meeting room** | `Meeting room` / `M` | The walnut table, brass inlay and the big screen the agents hold a decision meeting on |
+| **Servers** | `Servers` | The glass corridor of server racks with animated fibre LEDs |
+| **Lounge** | `Lounge` | Sofa, coffee table, espresso bar and plants |
+| **Walk** | `Walk` / `WASD` | First-person walk through the office (`Shift` to move faster) |
+| **Start a job** | `Start a job` | Pick one of three example jobs or describe your own, as a simulation or with a real Gemini model and your own key |
+| **Waiting for you** | `N` | Jumps to the agent that has paused for approval, so you can approve or send it back |
+| **Task board** | `B` | Four columns of work, mirrored on the wall screen inside the scene; send any card to an agent |
+| **Costs and activity** | Activity icon | Tokens used, money spent, tasks finished, cost per agent and a running log |
+| **Search and commands** | `Ctrl+K` / `⌘+K` | Jump to any agent, room, lighting setting or panel by typing |
+| **Time of day** | Sun/Moon icon | Cycles Dawn, Day, Golden, Dusk and Night across the sky, sun, fog and interior lights |
+| **Picture quality** | Settings | Ultra, High or Balanced, each trading sharpness against battery |
+| **Sound** | Settings | Soft synthesized chimes, off by default; no audio files are downloaded |
+| **Simple view** | Grid icon | The same office as a plain list, for phones, screen readers or a machine that cannot run 3D |
 
 ---
 
@@ -567,12 +577,18 @@ npm run preview
 ```
 
 ### Deploy to Vercel
+
+The project is connected to this repository, so **every push to `main` deploys to production** on [theagent-corporate.vercel.app](https://theagent-corporate.vercel.app). Pushes to any other branch get a preview URL instead.
+
+To deploy a copy of your own:
+
 ```bash
 npm i -g vercel
 vercel login
 vercel --prod
 ```
-The included [`vercel.json`](vercel.json) automatically sets SPA rewrites, security headers, and immutable `/assets/` CDN caching.
+
+The included [`vercel.json`](vercel.json) sets SPA rewrites, security headers, and immutable `/assets/` CDN caching.
 
 ---
 
@@ -752,6 +768,17 @@ TheAgent-corporate/
 <summary><strong>22. Can I fork or use this for my own AI dashboard, portfolio, or demo?</strong></summary>
 <p><strong>Yes!</strong> It is published under the permissive <strong>MIT License</strong>. Fork it, swap the simulation layer for a live WebSocket or MCP stream, customize the architecture, and deploy your own version.</p>
 </details>
+
+---
+
+## 🧰 Skills this project shows
+
+- **3D graphics in code:** every object in the office is built procedurally, with physically based materials, a custom sky shader, image-based lighting, shadow maps and a bloom pass tuned so only emissive surfaces glow. No imported models, no textures downloaded.
+- **Performance work:** repeated geometry drawn in instanced batches, device pixel ratio capped per quality tier, a 2D fallback that takes over if the WebGL context is lost, and a lens that widens on narrow screens so the scene still fits on a phone.
+- **TypeScript architecture:** the simulation and the renderer are kept strictly separate and talk through a small typed event bus; the multi-agent workflow is a typed state machine; strict mode with no unused locals or parameters.
+- **Plain-language product thinking:** a first-visit introduction, room names a non-technical visitor can follow, an in-page glossary of every term used, and a simple list view instead of a 3D-only experience.
+- **Front-end craft:** React 19, Vite, Tailwind v4, lucide icons, keyboard shortcuts and a command palette, with the whole HUD built from accessible buttons.
+- **Testing and shipping:** Vitest unit tests around the simulation rules, `tsc --noEmit` in the build, a Git-connected Vercel deploy, SPA rewrites and security headers in `vercel.json`, and an MIT license.
 
 ---
 
