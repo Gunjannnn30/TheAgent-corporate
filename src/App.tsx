@@ -29,6 +29,10 @@ const TIME_ORDER: TimeOfDayPreset[] = ['dawn', 'day', 'golden', 'dusk', 'night']
 /** Remembered so the introduction is shown once, then reachable from the "What is this?" button. */
 const WELCOME_KEY = 'theagent.welcomed.v1';
 
+/** Keep a floating nameplate on screen instead of letting it clip at the edge. */
+const clampPx = (value: number, min: number, max: number) =>
+  Math.min(Math.max(value, min), Math.max(min, max));
+
 export function App() {
   const simRef = useRef<CorporateSimulationEngine | null>(null);
   if (!simRef.current) {
@@ -254,7 +258,11 @@ export function App() {
                 key={lbl.id}
                 onClick={() => handleSelectAgent(lbl.id)}
                 style={{
-                  transform: `translate3d(${lbl.x}px, ${lbl.y}px, 0) translate(-50%, -100%)`,
+                  transform: `translate3d(${clampPx(lbl.x, 74, window.innerWidth - 74)}px, ${clampPx(
+                    lbl.y,
+                    70,
+                    window.innerHeight - 80
+                  )}px, 0) translate(-50%, -100%)`,
                 }}
                 className={`pointer-events-auto absolute top-0 left-0 flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium backdrop-blur-md transition-colors ${
                   needsApproval
