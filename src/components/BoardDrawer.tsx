@@ -55,7 +55,7 @@ export function BoardDrawer({
             <GitPullRequest className="h-5 w-5 text-sky-400" />
             <div>
               <h2 className="font-display text-lg font-semibold text-white">
-                Sprint Kanban & Pull Requests
+                Task board
               </h2>
               <p className="text-xs text-slate-400">
                 Synced live to the South Wall Command Display inside the 3D office
