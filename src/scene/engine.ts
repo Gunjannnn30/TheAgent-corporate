@@ -54,9 +54,10 @@ export const CAMERA_PRESETS: Record<Exclude<CameraZoneId, 'walk'>, CameraPreset>
     target: [0, 1.65, 0.8],
   },
   boardroom: {
-    // Clean interior view inside the glass doors — zero mullions obstructing the table
-    position: [0.0, 2.5, -4.15],
-    target: [0, 1.55, -8.8],
+    // Angled from the near corner so the table reads as a table and the big screen still fits,
+    // instead of a dead-on close-up of the tabletop.
+    position: [2.7, 2.85, -4.75],
+    target: [-1.1, 1.45, -8.8],
   },
   servers: {
     position: [-6.6, 2.55, 4.4],
