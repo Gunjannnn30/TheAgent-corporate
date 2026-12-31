@@ -3,6 +3,16 @@ import { Command, Search, ArrowRight } from 'lucide-react';
 import { AGENT_BLUEPRINTS } from '../simulation/roster';
 import type { AgentId, CameraZoneId, TimeOfDayPreset } from '../simulation/types';
 
+const ZONE_ACTIONS: Array<{ id: CameraZoneId; label: string }> = [
+  { id: 'overview', label: 'the overview' },
+  { id: 'engineering', label: 'the desks' },
+  { id: 'atrium', label: 'the core' },
+  { id: 'boardroom', label: 'the meeting room' },
+  { id: 'servers', label: 'the servers' },
+  { id: 'lounge', label: 'the lounge' },
+  { id: 'walk', label: 'walk through the office' },
+];
+
 interface PaletteAction {
   id: string;
   label: string;
@@ -21,6 +31,7 @@ interface CommandPaletteProps {
   onOpenBoardroom: () => void;
   onOpenTelemetry: () => void;
   onOpenSettings: () => void;
+  onOpenWelcome: () => void;
 }
 
 export function CommandPalette({
@@ -34,6 +45,7 @@ export function CommandPalette({
   onOpenBoardroom,
   onOpenTelemetry,
   onOpenSettings,
+  onOpenWelcome,
 }: CommandPaletteProps) {
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -48,28 +60,27 @@ export function CommandPalette({
   if (!open) return null;
 
   const actions: PaletteAction[] = [
-    { id: 'act-mission', label: 'Launch Multi-Agent Mission', group: 'Actions', run: onOpenMission },
-    { id: 'act-board', label: 'Open Kanban & PR Board', group: 'Actions', run: onOpenBoard },
-    { id: 'act-br', label: 'Convene Executive Boardroom', group: 'Actions', run: onOpenBoardroom },
-    { id: 'act-tel', label: 'Open Telemetry & Cost Analytics', group: 'Actions', run: onOpenTelemetry },
-    { id: 'act-set', label: 'Open Settings & BYOK Key', group: 'Actions', run: onOpenSettings },
+    { id: 'act-mission', label: 'Start a job for the team', group: 'Actions', run: onOpenMission },
+    { id: 'act-board', label: 'Open the task board', group: 'Actions', run: onOpenBoard },
+    { id: 'act-br', label: 'Hold a meeting', group: 'Actions', run: onOpenBoardroom },
+    { id: 'act-tel', label: 'Costs and activity', group: 'Actions', run: onOpenTelemetry },
+    { id: 'act-set', label: 'Settings', group: 'Actions', run: onOpenSettings },
+    { id: 'act-help', label: 'What is this? Open the introduction', group: 'Actions', run: onOpenWelcome },
     ...AGENT_BLUEPRINTS.map((b) => ({
       id: `ag-${b.id}`,
-      label: `Inspect ${b.name} — ${b.title}`,
+      label: `${b.name} — ${b.title}`,
       group: 'Agents',
       run: () => onSelectAgent(b.id),
     })),
-    ...(['overview', 'engineering', 'atrium', 'boardroom', 'servers', 'lounge', 'walk'] as CameraZoneId[]).map(
-      (z) => ({
-        id: `cam-${z}`,
-        label: `Camera: ${z.charAt(0).toUpperCase() + z.slice(1)}`,
-        group: 'Zones',
-        run: () => onSelectZone(z),
-      })
-    ),
+    ...ZONE_ACTIONS.map((z) => ({
+      id: `cam-${z.id}`,
+      label: `Go to ${z.label}`,
+      group: 'Rooms',
+      run: () => onSelectZone(z.id),
+    })),
     ...(['dawn', 'day', 'golden', 'dusk', 'night'] as TimeOfDayPreset[]).map((t) => ({
       id: `sky-${t}`,
-      label: `Lighting Mood: ${t.charAt(0).toUpperCase() + t.slice(1)}`,
+      label: `Lighting: ${t.charAt(0).toUpperCase() + t.slice(1)}`,
       group: 'Environment',
       run: () => onSetTime(t),
     })),
