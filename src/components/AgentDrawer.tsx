@@ -128,7 +128,7 @@ export function AgentDrawer({ agent, onClose, onApprove, onSendPrompt }: AgentDr
           <div className="rounded-xl border border-amber-400/40 bg-amber-500/10 p-3.5">
             <div className="flex items-center gap-2 text-xs font-semibold text-amber-200">
               <ShieldAlert className="h-4 w-4 text-amber-300" />
-              <span>Human-in-the-Loop Gate</span>
+              <span>Waiting for your approval</span>
               <span className="ml-auto rounded bg-amber-500/25 px-1.5 py-0.5 font-mono text-[10px] uppercase">
                 {agent.pendingApproval.riskLevel} risk
               </span>
@@ -204,7 +204,7 @@ export function AgentDrawer({ agent, onClose, onApprove, onSendPrompt }: AgentDr
           <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.03] px-3 py-2">
             <div className="flex items-center gap-1.5 text-xs font-medium text-slate-300">
               <Terminal className="h-3.5 w-3.5 text-sky-400" />
-              <span>Live Session Terminal</span>
+              <span>What it is doing right now</span>
             </div>
             <span className="font-mono text-[10px] text-slate-500">
               {agent.logs.length} lines
@@ -244,7 +244,7 @@ export function AgentDrawer({ agent, onClose, onApprove, onSendPrompt }: AgentDr
 
         {/* Specialties */}
         <div>
-          <p className="text-[11px] font-medium text-slate-400">Specialties</p>
+          <p className="text-[11px] font-medium text-slate-400">Good at</p>
           <div className="mt-1.5 flex flex-wrap gap-1.5">
             {agent.specialties.map((s) => (
               <span
