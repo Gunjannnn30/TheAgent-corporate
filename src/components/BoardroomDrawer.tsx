@@ -32,10 +32,10 @@ export function BoardroomDrawer({
           <Users className="h-4 w-4 text-cyan-400" />
           <div>
             <h2 className="font-display text-base font-semibold text-white">
-              Executive Boardroom
+              Meeting room
             </h2>
             <p className="text-[11px] text-slate-400">
-              Multi-agent debate, critique & review protocols
+              The agents argue a decision out, then write it down
             </p>
           </div>
         </div>
@@ -139,7 +139,7 @@ export function BoardroomDrawer({
               <div className="rounded-xl border border-emerald-400/30 bg-emerald-500/10 p-3">
                 <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-200">
                   <FileText className="h-3.5 w-3.5" />
-                  <span>Decision Artifact Generated</span>
+                  <span>Decision written down</span>
                 </div>
                 <pre className="mt-2 whitespace-pre-wrap font-mono text-[10px] leading-relaxed text-emerald-100/90">
                   {meeting.outputArtifact}
