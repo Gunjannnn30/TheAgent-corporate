@@ -38,9 +38,10 @@ export interface CameraPreset {
 
 export const CAMERA_PRESETS: Record<Exclude<CameraZoneId, 'walk'>, CameraPreset> = {
   overview: {
-    // Framed inside the grand glass atrium looking past Holo-Core & both wings to skyline
-    position: [0.2, 4.15, 8.2],
-    target: [0, 1.35, -2.0],
+    // Pulled back from the entrance so the whole floor reads at once: both desk wings,
+    // the holo-core and the meeting room, with the skyline behind them.
+    position: [0.6, 5.05, 10.6],
+    target: [0, 1.25, -1.9],
   },
   engineering: {
     // Over-the-shoulder angle showcasing live ultrawide monitors + agents + atrium glow
@@ -147,7 +148,8 @@ export class CorporateSceneEngine {
     this.renderer.setSize(width, height);
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    // PCFSoftShadowMap was removed from three.js (r188); asking for it silently falls back.
+    this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.06;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -335,7 +337,11 @@ export class CorporateSceneEngine {
     if (this.disposed) return;
     const w = Math.max(1, this.container.clientWidth);
     const h = Math.max(1, this.container.clientHeight);
-    this.camera.aspect = w / h;
+    const aspect = w / h;
+    this.camera.aspect = aspect;
+    // A tall phone screen would otherwise crop the room to a slice of floor: widen the lens
+    // as the viewport gets narrower so the desks stay in frame.
+    this.camera.fov = aspect < 0.85 ? 74 : aspect < 1.3 ? 62 : 50;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h);
     this.composer.setSize(w, h);
