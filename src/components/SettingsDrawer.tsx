@@ -16,9 +16,9 @@ interface SettingsDrawerProps {
 
 const TIMES: TimeOfDayPreset[] = ['dawn', 'day', 'golden', 'dusk', 'night'];
 const QUALITIES: Array<{ id: GraphicsQuality; label: string; hint: string }> = [
-  { id: 'ultra', label: 'Ultra', hint: 'DPR 2.0 + Soft Shadows + Bloom' },
-  { id: 'high', label: 'High', hint: 'DPR 1.5 + Soft Shadows + Bloom' },
-  { id: 'balanced', label: 'Balanced', hint: 'DPR 1.0 · Maximum Battery / FPS' },
+  { id: 'ultra', label: 'Ultra', hint: 'Sharpest picture, heaviest on the battery' },
+  { id: 'high', label: 'High', hint: 'Sharp picture, balanced' },
+  { id: 'balanced', label: 'Balanced', hint: 'Fastest and lightest, softer picture' },
 ];
 
 export function SettingsDrawer({
@@ -47,7 +47,7 @@ export function SettingsDrawer({
       <div className="flex items-center justify-between border-b border-white/10 p-4">
         <div className="flex items-center gap-2">
           <Sliders className="h-4 w-4 text-sky-400" />
-          <h2 className="font-display text-base font-semibold text-white">HQ Preferences</h2>
+          <h2 className="font-display text-base font-semibold text-white">Settings</h2>
         </div>
         <button
           onClick={onClose}
@@ -60,7 +60,7 @@ export function SettingsDrawer({
       <div className="space-y-5 p-4">
         {/* Time of Day */}
         <div>
-          <label className="text-xs font-medium text-slate-300">Sky & Lighting Mood</label>
+          <label className="text-xs font-medium text-slate-300">Time of day</label>
           <div className="mt-2 grid grid-cols-5 gap-1">
             {TIMES.map((t) => (
               <button
@@ -80,7 +80,7 @@ export function SettingsDrawer({
 
         {/* Graphics Quality */}
         <div>
-          <label className="text-xs font-medium text-slate-300">Render Quality</label>
+          <label className="text-xs font-medium text-slate-300">Picture quality</label>
           <div className="mt-2 space-y-1.5">
             {QUALITIES.map((q) => (
               <button
@@ -111,8 +111,8 @@ export function SettingsDrawer({
               <VolumeX className="h-4 w-4 text-slate-500" />
             )}
             <div>
-              <p className="text-xs font-medium text-white">Procedural Web Audio</p>
-              <p className="text-[10px] text-slate-400">Synthesized chimes & approval pings</p>
+              <p className="text-xs font-medium text-white">Sound</p>
+              <p className="text-[10px] text-slate-400">Soft chimes and approval pings</p>
             </div>
           </div>
           <button
@@ -129,7 +129,7 @@ export function SettingsDrawer({
         <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
           <div className="flex items-center gap-1.5 text-xs font-semibold text-white">
             <Key className="h-3.5 w-3.5 text-indigo-400" />
-            <span>BYOK Google Gemini API Key</span>
+            <span>Your own Google Gemini key</span>
           </div>
           <p className="mt-1 text-[10px] leading-relaxed text-slate-400">
             Stored strictly in your browser&apos;s localStorage. Used only when you toggle{' '}
