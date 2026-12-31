@@ -22,8 +22,12 @@ import { MissionModal } from './components/MissionModal';
 import { CommandPalette } from './components/CommandPalette';
 import { SettingsDrawer } from './components/SettingsDrawer';
 import { LiteModeView } from './components/LiteModeView';
+import { WelcomeOverlay } from './components/WelcomeOverlay';
 
 const TIME_ORDER: TimeOfDayPreset[] = ['dawn', 'day', 'golden', 'dusk', 'night'];
+
+/** Remembered so the introduction is shown once, then reachable from the "What is this?" button. */
+const WELCOME_KEY = 'theagent.welcomed.v1';
 
 export function App() {
   const simRef = useRef<CorporateSimulationEngine | null>(null);
@@ -45,6 +49,9 @@ export function App() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [missionOpen, setMissionOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [welcomeOpen, setWelcomeOpen] = useState(
+    () => window.localStorage.getItem(WELCOME_KEY) !== '1'
+  );
 
   const [timeOfDay, setTimeOfDay] = useState<TimeOfDayPreset>('golden');
   const [quality, setQuality] = useState<GraphicsQuality>('high');
@@ -67,12 +74,16 @@ export function App() {
       sceneRef.current?.setSnapshot(snap);
     });
 
-    // Auto-start a showcase mission smoothly 1.2s after load so the office comes alive immediately
-    const bootTimer = window.setTimeout(() => {
-      if (!sim.getSnapshot().activeMission) {
-        sim.startMission(MISSION_TEMPLATES[0], 'simulation');
-      }
-    }, 1200);
+    // Returning visitors get a job running straight away. First-time visitors choose in the
+    // introduction, so the page never starts talking about work they have not been shown yet.
+    const alreadyWelcomed = window.localStorage.getItem(WELCOME_KEY) === '1';
+    const bootTimer = alreadyWelcomed
+      ? window.setTimeout(() => {
+          if (!sim.getSnapshot().activeMission) {
+            sim.startMission(MISSION_TEMPLATES[0], 'simulation');
+          }
+        }, 1200)
+      : undefined;
 
     let last = performance.now();
     const interval = window.setInterval(() => {
@@ -83,7 +94,7 @@ export function App() {
     }, 100);
 
     return () => {
-      window.clearTimeout(bootTimer);
+      if (bootTimer !== undefined) window.clearTimeout(bootTimer);
       window.clearInterval(interval);
       unsub();
     };
@@ -124,6 +135,16 @@ export function App() {
   useEffect(() => {
     sceneRef.current?.setQuality(quality);
   }, [quality]);
+
+  const handleCloseWelcome = useCallback((startTour: boolean) => {
+    window.localStorage.setItem(WELCOME_KEY, '1');
+    setWelcomeOpen(false);
+    if (startTour) {
+      simRef.current?.startMission(MISSION_TEMPLATES[0], 'simulation');
+      setActiveZone('overview');
+      sceneRef.current?.focusZone('overview');
+    }
+  }, []);
 
   const handleSelectZone = useCallback((zone: CameraZoneId) => {
     setActiveZone(zone);
@@ -216,6 +237,9 @@ export function App() {
         <div ref={sceneContainerRef} className="h-full w-full" />
       )}
 
+      {/* Soft vignette + top/bottom scrim: gives the render depth and keeps HUD text readable */}
+      {!liteMode && <div className="scene-vignette pointer-events-none fixed inset-0 z-[5]" />}
+
       {/* Projected Crisp Floating HTML Nameplates above 3D Agents */}
       {!liteMode && (
         <div className="pointer-events-none fixed inset-0 z-10 overflow-hidden">
@@ -284,6 +308,7 @@ export function App() {
           setSettingsOpen(true);
         }}
         onOpenPalette={() => setPaletteOpen(true)}
+        onOpenWelcome={() => setWelcomeOpen(true)}
         onJumpNeedsYou={handleJumpNeedsYou}
         onToggleLiteMode={() => setLiteMode((v) => !v)}
       />
@@ -309,7 +334,7 @@ export function App() {
 
       {/* Subtle Bottom-Left Controls Hint & Live Mission Ticker */}
       {!liteMode && (
-        <div className="pointer-events-none fixed bottom-4 left-4 right-4 z-20 flex flex-wrap items-end justify-between gap-3">
+        <div className="pointer-events-none fixed bottom-4 left-4 right-4 z-20 hidden flex-wrap items-end justify-between gap-3 sm:flex">
           {showHint ? (
             <div className="glass-pill pointer-events-auto flex items-center gap-3 rounded-full px-3.5 py-2 text-[11px] text-slate-300">
               <span className="inline-flex items-center gap-1.5">
@@ -409,6 +434,12 @@ export function App() {
         }}
       />
 
+      <WelcomeOverlay
+        open={welcomeOpen}
+        onStartTour={() => handleCloseWelcome(true)}
+        onDismiss={() => handleCloseWelcome(false)}
+      />
+
       <CommandPalette
         open={paletteOpen}
         onClose={() => setPaletteOpen(false)}
@@ -429,6 +460,7 @@ export function App() {
           closeRightPanels();
           setSettingsOpen(true);
         }}
+        onOpenWelcome={() => setWelcomeOpen(true)}
       />
     </div>
   );
