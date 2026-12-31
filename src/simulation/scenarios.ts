@@ -3,18 +3,18 @@ import type { AgentId, MeetingPattern, MeetingTurn, MissionTemplate } from './ty
 export const MISSION_TEMPLATES: MissionTemplate[] = [
   {
     id: 'realtime-auth-rollout',
-    title: 'Zero-Trust Auth & Edge Rollout',
-    subtitle: 'End-to-end feature delivery with HITL security gate',
+    title: 'Add two-step login to the customer portal',
+    subtitle: 'A full feature, from first sketch to live, with a security check that needs a person',
     category: 'feature',
     estimatedSteps: 6,
     summary:
-      'Coordinates all 6 agents from PRD scoping through architecture, implementation, security approval, documentation, and Vercel edge canary rollout.',
+      'All six agents: agree what to build, design it, write it, check it for security holes, write the docs, then release it to a small slice of traffic first.',
     steps: [
       {
         id: 'step-nova-prd',
         agentId: 'nova',
         handoffFrom: 'core',
-        title: 'Scope passkey & RBAC acceptance criteria',
+        title: 'Agree what done means for sign-in and permissions',
         toolLabel: 'spec.author()',
         durationMs: 3600,
         logs: [
@@ -29,7 +29,7 @@ export const MISSION_TEMPLATES: MissionTemplate[] = [
         id: 'step-atlas-arch',
         agentId: 'atlas',
         handoffFrom: 'nova',
-        title: 'Design short-lived JWT + WebAuthn topology',
+        title: 'Design how sign-in tokens and passkeys fit together',
         toolLabel: 'arch.design()',
         durationMs: 3900,
         logs: [
@@ -44,7 +44,7 @@ export const MISSION_TEMPLATES: MissionTemplate[] = [
         id: 'step-cipher-code',
         agentId: 'cipher',
         handoffFrom: 'atlas',
-        title: 'Implement session verifier & middleware',
+        title: 'Write the code that checks every request',
         toolLabel: 'code.patch()',
         durationMs: 4400,
         logs: [
@@ -61,13 +61,13 @@ export const MISSION_TEMPLATES: MissionTemplate[] = [
         id: 'step-sentinel-gate',
         agentId: 'sentinel',
         handoffFrom: 'cipher',
-        title: 'Audit auth bypass vectors & request human sign-off',
+        title: 'Look for ways around the login, then ask a person to sign off',
         toolLabel: 'sec.audit()',
         durationMs: 3800,
         requiresApproval: {
-          title: 'Approve Production Auth Policy Change',
+          title: 'Approve the new sign-in rules before they go live',
           reason:
-            'Sentinel verified zero critical CVEs, no CSRF bypass paths, and constant-time signature checks. Because this modifies session verification, human sign-off is required before deployment.',
+            'The security check found no critical holes and no way around the login. Because this changes how every request is verified, a person has to sign off before it ships.',
           commandOrAction: 'policy.promote --env=production --strict-csrf --ttl=900s',
           riskLevel: 'high',
         },
@@ -82,7 +82,7 @@ export const MISSION_TEMPLATES: MissionTemplate[] = [
         id: 'step-muse-docs',
         agentId: 'muse',
         handoffFrom: 'sentinel',
-        title: 'Update API docs, error copy & onboarding tooltips',
+        title: 'Update the docs and the error messages people will see',
         toolLabel: 'docs.publish()',
         durationMs: 3400,
         logs: [
@@ -96,7 +96,7 @@ export const MISSION_TEMPLATES: MissionTemplate[] = [
         id: 'step-relay-ship',
         agentId: 'relay',
         handoffFrom: 'muse',
-        title: 'Execute canary deploy & edge health verification',
+        title: 'Release to a small slice of traffic and check it holds',
         toolLabel: 'deploy.canary()',
         durationMs: 3700,
         logs: [
@@ -112,18 +112,18 @@ export const MISSION_TEMPLATES: MissionTemplate[] = [
   },
   {
     id: 'gpu-shader-optimization',
-    title: '60 FPS Graphics & Shader Tune-Up',
-    subtitle: 'Cut draw calls and optimize PBR shadow maps',
+    title: 'Make the 3D office run smoothly',
+    subtitle: 'Fewer, cheaper draw calls so the scene holds its frame rate',
     category: 'architecture',
     estimatedSteps: 5,
     summary:
-      'Profiles the Three.js scene pipeline, collapses repeated geometry into InstancedMesh batches, tunes UnrealBloomPass threshold, and validates frame pacing.',
+      'Measures what is slow in the 3D scene, draws repeated objects in batches, tunes the glow around lights, and checks the frame rate holds.',
     steps: [
       {
         id: 'gpu-atlas',
         agentId: 'atlas',
         handoffFrom: 'core',
-        title: 'Audit render passes & draw call budget',
+        title: 'Measure what the scene draws every frame',
         toolLabel: 'gpu.profile()',
         durationMs: 3500,
         logs: [
@@ -138,7 +138,7 @@ export const MISSION_TEMPLATES: MissionTemplate[] = [
         id: 'gpu-cipher',
         agentId: 'cipher',
         handoffFrom: 'atlas',
-        title: 'Batch acoustic slats & skyline via InstancedMesh',
+        title: 'Draw repeated objects in one batch',
         toolLabel: 'webgl.optimize()',
         durationMs: 4200,
         logs: [
@@ -154,7 +154,7 @@ export const MISSION_TEMPLATES: MissionTemplate[] = [
         id: 'gpu-muse',
         agentId: 'muse',
         handoffFrom: 'cipher',
-        title: 'Calibrate ACES Filmic exposure & bloom halo',
+        title: 'Tune brightness and the glow around lights',
         toolLabel: 'shader.grade()',
         durationMs: 3400,
         logs: [
@@ -168,13 +168,13 @@ export const MISSION_TEMPLATES: MissionTemplate[] = [
         id: 'gpu-sentinel',
         agentId: 'sentinel',
         handoffFrom: 'muse',
-        title: 'Validate WebGL context recovery & fallback',
+        title: 'Check the page recovers if the graphics card drops',
         toolLabel: 'qa.webgl()',
         durationMs: 3500,
         requiresApproval: {
-          title: 'Accept Shader Quality Preset Default',
+          title: 'Approve the new default picture quality',
           reason:
-            'Sentinel tested software WebGL and mobile GPUs. Recommend defaulting to High (DPR <= 2) with automatic balanced fallback when frame time exceeds 28ms.',
+            'Tested on a software renderer and on phone graphics. Suggest defaulting to High, dropping to Balanced automatically when frames start taking too long.',
           commandOrAction: 'config.set graphics.defaultPreset=high graphics.autoFallback=true',
           riskLevel: 'low',
         },
@@ -188,7 +188,7 @@ export const MISSION_TEMPLATES: MissionTemplate[] = [
         id: 'gpu-relay',
         agentId: 'relay',
         handoffFrom: 'sentinel',
-        title: 'Verify chunk split & publish static bundle',
+        title: 'Check the download size and publish the build',
         toolLabel: 'bundle.ship()',
         durationMs: 3200,
         logs: [
@@ -202,18 +202,18 @@ export const MISSION_TEMPLATES: MissionTemplate[] = [
   },
   {
     id: 'prompt-injection-incident',
-    title: 'MCP Prompt-Injection Defense',
-    subtitle: 'Rapid red-team containment and guardrail patch',
+    title: 'Stop a hidden instruction reaching the AI tools',
+    subtitle: 'Find it, contain it, patch it, write it up',
     category: 'security',
     estimatedSteps: 5,
     summary:
-      'Simulates a live security response against a poisoned MCP tool description, patching input sanitization and documenting the post-mortem.',
+      'Someone hides an instruction inside a tool description the agents trust. The team isolates it, adds a guard, patches the gap and writes up what happened.',
     steps: [
       {
         id: 'sec-sentinel-detect',
         agentId: 'sentinel',
         handoffFrom: 'core',
-        title: 'Isolate anomalous tool-poisoning payload',
+        title: 'Find and isolate the hidden instruction',
         toolLabel: 'siem.triage()',
         durationMs: 3400,
         logs: [
@@ -228,7 +228,7 @@ export const MISSION_TEMPLATES: MissionTemplate[] = [
         id: 'sec-atlas-design',
         agentId: 'atlas',
         handoffFrom: 'sentinel',
-        title: 'Design dual-layer policy gateway rule',
+        title: 'Write a rule that blocks it next time',
         toolLabel: 'policy.spec()',
         durationMs: 3600,
         logs: [
@@ -242,7 +242,7 @@ export const MISSION_TEMPLATES: MissionTemplate[] = [
         id: 'sec-cipher-patch',
         agentId: 'cipher',
         handoffFrom: 'atlas',
-        title: 'Patch MCP sanitizer & regression test suite',
+        title: 'Patch the check and add tests for it',
         toolLabel: 'code.harden()',
         durationMs: 4000,
         logs: [
@@ -257,13 +257,13 @@ export const MISSION_TEMPLATES: MissionTemplate[] = [
         id: 'sec-relay-approve',
         agentId: 'relay',
         handoffFrom: 'cipher',
-        title: 'Rotate gateway keys & deploy WAF rule',
+        title: 'Replace the exposed keys and deploy the block',
         toolLabel: 'ops.rotate()',
         durationMs: 3300,
         requiresApproval: {
-          title: 'Confirm Key Rotation & Rule Push',
+          title: 'Approve replacing the keys before it goes live',
           reason:
-            'Rotating active MCP hook signing keys will briefly reconnect active agents (~2 seconds).',
+            'Replacing the signing keys reconnects the running agents for about two seconds.',
           commandOrAction: 'gateway.rotate-keys --grace-window=30s --enforce-strict-schema',
           riskLevel: 'medium',
         },
@@ -277,7 +277,7 @@ export const MISSION_TEMPLATES: MissionTemplate[] = [
         id: 'sec-muse-postmortem',
         agentId: 'muse',
         handoffFrom: 'relay',
-        title: 'Publish blameless incident report & checklist',
+        title: 'Write up what happened and what changes',
         toolLabel: 'docs.incident()',
         durationMs: 3100,
         logs: [
@@ -295,16 +295,16 @@ export function buildCustomMission(prompt: string): MissionTemplate {
   return {
     id: `custom-${Date.now()}`,
     title: clean.length > 48 ? `${clean.slice(0, 45)}...` : clean,
-    subtitle: 'Custom multi-agent execution plan',
+    subtitle: 'Your own job, run by the whole team',
     category: 'feature',
     estimatedSteps: 5,
-    summary: `Autonomous corporate workflow dispatched for: "${clean}"`,
+    summary: `The whole team takes on: "${clean}".`,
     steps: [
       {
         id: 'cust-nova',
         agentId: 'nova',
         handoffFrom: 'core',
-        title: 'Clarify scope, user outcomes & metrics',
+        title: 'Agree what this should achieve',
         toolLabel: 'plan.scope()',
         durationMs: 3400,
         logs: [
@@ -317,7 +317,7 @@ export function buildCustomMission(prompt: string): MissionTemplate {
         id: 'cust-atlas',
         agentId: 'atlas',
         handoffFrom: 'nova',
-        title: 'Architect modules, interfaces & data flow',
+        title: 'Decide how it should be built',
         toolLabel: 'arch.sketch()',
         durationMs: 3600,
         logs: [
@@ -331,7 +331,7 @@ export function buildCustomMission(prompt: string): MissionTemplate {
         id: 'cust-cipher',
         agentId: 'cipher',
         handoffFrom: 'atlas',
-        title: 'Implement core changes & unit tests',
+        title: 'Write it and test it',
         toolLabel: 'code.build()',
         durationMs: 4000,
         logs: [
@@ -345,11 +345,11 @@ export function buildCustomMission(prompt: string): MissionTemplate {
         id: 'cust-sentinel',
         agentId: 'sentinel',
         handoffFrom: 'cipher',
-        title: 'Safety review & operator approval',
+        title: 'Check it is safe, then ask a person',
         toolLabel: 'qa.gate()',
         durationMs: 3300,
         requiresApproval: {
-          title: 'Approve Release Candidate',
+          title: 'Approve the release',
           reason: `Checks passed for "${clean}". Confirm to finalize documentation and ship.`,
           commandOrAction: 'release.approve --target=production',
           riskLevel: 'medium',
@@ -364,7 +364,7 @@ export function buildCustomMission(prompt: string): MissionTemplate {
         id: 'cust-relay',
         agentId: 'relay',
         handoffFrom: 'sentinel',
-        title: 'Deploy build & confirm live health',
+        title: 'Release it and check it is healthy',
         toolLabel: 'deploy.edge()',
         durationMs: 3200,
         logs: [
